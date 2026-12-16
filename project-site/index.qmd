@@ -1,13 +1,38 @@
 ---
-title: "Home"
+title: "Emergence Foundry"
+subtitle: "Where intelligence takes form."
 ---
 
-# Welcome
+**The experimental research, engineering, and technology development environment of Emergence Laboratory.**
 
-Welcome to Project SYNAPSE!
+*Physical AI · Composable Intelligence · Agentic Systems · Adaptive Autonomy*
 
-SYNAPSE is an MVP kernel for agentic AI in cyber-physical systems.
+## Overview
 
-_TODO: project overview._
+Emergence Foundry is the primary research and development environment of Emergence Laboratory, dedicated to transforming theoretical research into functional intelligent systems. It is a living engineering ecosystem where architectures are developed, technologies are explored, hypotheses are tested, and new capabilities are built through hands-on experimentation.
 
-![SYNAPSE MVP architecture](images/design/agentic_cps_kernel_mvp.svg)
+- **Research** — Translate theoretical concepts into testable hypotheses and functional architectures.
+- **Engineering** — Develop reusable building blocks for composable intelligent systems.
+- **Experimentation** — Learn, tinker, prototype, and evaluate emerging technologies.
+- **Integration** — Explore how independent intelligent components can work together within a larger ecosystem.
+- **Incubation** — Develop capabilities that can evolve into independent research projects, applications, products, and ventures.
+
+## Research Direction
+
+### Architecting Safe, Adaptive Intelligence for Complex Cyber-Physical Systems
+
+> How can composable intelligent systems integrate real-time sensor fusion, uncertainty-aware world models, continual learning, and runtime safety assurance to enable reliable adaptation in complex cyber-physical environments?
+
+## Foundational Project: The Intelligence Kernel
+
+**Status: Early-stage MVP development**
+
+The first foundational project is a minimal agentic cyber-physical systems kernel: a simulated world running in SimPy, an LLM-powered operator agent interacting with that world through a single, well-defined tool interface (MCP), and an observability layer that traces interactions, decisions, actions, and environmental state changes.
+
+![Intelligence Kernel MVP Architecture](images/design/agentic_cps_kernel_mvp.svg)
+
+**Core rule: MCP is the only door to the world.** Agents never import or call the simulator directly; every observation and action passes through the MCP server.
+
+---
+
+**Think Big. Start Small. Build Incrementally.**

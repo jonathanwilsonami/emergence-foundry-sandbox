@@ -1,13 +1,14 @@
 [project]
-name = "synapse"
+name = "emergence-foundry"
 version = "0.1.0"
-description = "MVP kernel for agentic AI in cyber-physical systems"
+description = "Experimental research, engineering, and technology development environment of Emergence Laboratory"
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
     "langchain>=1.4.7",
     "langchain-anthropic>=1.7.6",
     "langchain-mcp-adapters>=0.3.2",
+    "langchain-ollama>=1.2.0",
     "langgraph>=1.2.17",
     "langsmith>=0.14.12",
     "mcp>=1.30.0",

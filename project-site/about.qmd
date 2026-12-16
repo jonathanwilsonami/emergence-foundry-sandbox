@@ -1,5 +1,5 @@
 ---
-title: "About Project SYNAPSE"
+title: "About Emergence Foundry"
 page-navigation: false
 toc: false
 page-layout: full
@@ -12,6 +12,21 @@ about:
 
 :::{#hero-heading}
 
-_TODO: about the project and team._
+Emergence Foundry is the experimental research, engineering, and technology development environment of **Emergence Laboratory**.
+
+It is not intended to become a single monolithic application, framework, or product. It is an evolving ecosystem of interoperable components, experimental technologies, research implementations, and development tools, organized around four areas:
+
+| Area | Purpose |
+|---|---|
+| Core Architecture | Develop foundational, reusable intelligent system capabilities |
+| Technology Sandbox | Learn, tinker with, and evaluate emerging technologies |
+| Research Experiments | Investigate research questions through measurable and reproducible experiments |
+| Project Incubation | Develop proof-of-concept applications and potential products |
+
+As individual projects mature, they may graduate from the Foundry into independent repositories under Emergence Laboratory.
+
+*Engineering Emergent Intelligence.*
+
+_TODO: team._
 
 :::

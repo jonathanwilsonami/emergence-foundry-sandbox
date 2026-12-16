@@ -1,6 +1,6 @@
 ---
-title: "SYNAPSE — An MVP kernel for agentic AI in cyber-physical systems"
-subtitle: "Final Paper"
+title: "The Intelligence Kernel — A Minimal Agentic Cyber-Physical Systems Kernel"
+subtitle: "Emergence Foundry · Working Paper"
 author:
   - Jonathan Wilson
   - Johnny J. Parker Lee
@@ -37,17 +37,6 @@ Planned completion by ...
 ```
 
 {{< pagebreak >}}
-::::
-
-:::: {.content-visible when-format="docx"}
-::: {.callout-note appearance="minimal"}
-**Course:** ME 575
-**Instructor:** Dr. Missy Cummings
-**Institution:** George Mason University
-:::
-
-{{< pagebreak >}}
-::::
 
 # Abstract {.unnumbered}
 

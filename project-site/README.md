@@ -1,17 +1,18 @@
 # Project Site Overview
 
-The SYNAPSE project site is built with **Quarto**, which converts `.qmd` files into a static website. `_quarto.yml` defines the navbar, theme, and output folder (`docs/`, which GitHub Pages serves).
+The Emergence Foundry project site holds the research and engineering documentation for the Foundry. It is built with **Quarto**, which converts `.qmd` files into a static website. `_quarto.yml` defines the navbar, theme, and output folder (`docs/`, which GitHub Pages serves).
 
 ## Pages
 
 - **Home** → `index.qmd`
 - **About** → `about.qmd`
-- **Paper** → `paper.qmd`
+- **Research Paper** → `paper.qmd`
 
-## Other folders
+## Other files and folders
 
-- `images/` — images used by the site
-- `assets/` — generated figures/tables for the paper (empty for now)
+- `images/` — images used by the site (e.g. `images/design/` for architecture diagrams)
+- `references.bib` — shared bibliography
+- `pdf-header.tex` — running header for the PDF build of the paper
 - `docs/` — rendered site output (`quarto render`); committed and published by the GitHub workflow
 
 ## Working on the site

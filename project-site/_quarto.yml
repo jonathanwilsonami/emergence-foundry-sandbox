@@ -8,9 +8,9 @@ project:
     - images/**
 
 website:
-  title: "SYNAPSE"
-  site-url: https://jonathanwilsonami.github.io/synapse/
-  repo-url: https://github.com/jonathanwilsonami/synapse
+  title: "Emergence Foundry"
+  site-url: https://jonathanwilsonami.github.io/emergence-foundry/
+  repo-url: https://github.com/jonathanwilsonami/emergence-foundry
 
   navbar:
     left:
@@ -19,7 +19,7 @@ website:
       - href: about.qmd
         text: "About"
       - href: paper.qmd
-        text: "Project Paper"
+        text: "Research Paper"
 
 format:
   html:

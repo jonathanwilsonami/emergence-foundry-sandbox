@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Home – SYNAPSE</title>
+<title>Emergence Foundry</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -82,7 +82,7 @@ ul.task-list li input[type="checkbox"] {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">SYNAPSE</span>
+    <span class="navbar-title">Emergence Foundry</span>
     </a>
   </div>
             <div id="quarto-search" class="" title="Search"></div>
@@ -101,7 +101,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./paper.html"> 
-<span class="menu-text">Project Paper</span></a>
+<span class="menu-text">Research Paper</span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
@@ -119,7 +119,12 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#welcome" id="toc-welcome" class="nav-link active" data-scroll-target="#welcome">Welcome</a></li>
+  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
+  <li><a href="#research-direction" id="toc-research-direction" class="nav-link" data-scroll-target="#research-direction">Research Direction</a>
+  <ul class="collapse">
+  <li><a href="#architecting-safe-adaptive-intelligence-for-complex-cyber-physical-systems" id="toc-architecting-safe-adaptive-intelligence-for-complex-cyber-physical-systems" class="nav-link" data-scroll-target="#architecting-safe-adaptive-intelligence-for-complex-cyber-physical-systems">Architecting Safe, Adaptive Intelligence for Complex Cyber-Physical Systems</a></li>
+  </ul></li>
+  <li><a href="#foundational-project-the-intelligence-kernel" id="toc-foundational-project-the-intelligence-kernel" class="nav-link" data-scroll-target="#foundational-project-the-intelligence-kernel">Foundational Project: The Intelligence Kernel</a></li>
   </ul>
 </nav>
     </div>
@@ -128,7 +133,8 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Home</h1>
+<h1 class="title">Emergence Foundry</h1>
+<p class="subtitle lead">Where intelligence takes form.</p>
 </div>
 
 
@@ -145,17 +151,41 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="welcome" class="level1">
-<h1>Welcome</h1>
-<p>Welcome to Project SYNAPSE!</p>
-<p>SYNAPSE is an MVP kernel for agentic AI in cyber-physical systems.</p>
-<p><em>TODO: project overview.</em></p>
+<p><strong>The experimental research, engineering, and technology development environment of Emergence Laboratory.</strong></p>
+<p><em>Physical AI · Composable Intelligence · Agentic Systems · Adaptive Autonomy</em></p>
+<section id="overview" class="level2">
+<h2 class="anchored" data-anchor-id="overview">Overview</h2>
+<p>Emergence Foundry is the primary research and development environment of Emergence Laboratory, dedicated to transforming theoretical research into functional intelligent systems. It is a living engineering ecosystem where architectures are developed, technologies are explored, hypotheses are tested, and new capabilities are built through hands-on experimentation.</p>
+<ul>
+<li><strong>Research</strong> — Translate theoretical concepts into testable hypotheses and functional architectures.</li>
+<li><strong>Engineering</strong> — Develop reusable building blocks for composable intelligent systems.</li>
+<li><strong>Experimentation</strong> — Learn, tinker, prototype, and evaluate emerging technologies.</li>
+<li><strong>Integration</strong> — Explore how independent intelligent components can work together within a larger ecosystem.</li>
+<li><strong>Incubation</strong> — Develop capabilities that can evolve into independent research projects, applications, products, and ventures.</li>
+</ul>
+</section>
+<section id="research-direction" class="level2">
+<h2 class="anchored" data-anchor-id="research-direction">Research Direction</h2>
+<section id="architecting-safe-adaptive-intelligence-for-complex-cyber-physical-systems" class="level3">
+<h3 class="anchored" data-anchor-id="architecting-safe-adaptive-intelligence-for-complex-cyber-physical-systems">Architecting Safe, Adaptive Intelligence for Complex Cyber-Physical Systems</h3>
+<blockquote class="blockquote">
+<p>How can composable intelligent systems integrate real-time sensor fusion, uncertainty-aware world models, continual learning, and runtime safety assurance to enable reliable adaptation in complex cyber-physical environments?</p>
+</blockquote>
+</section>
+</section>
+<section id="foundational-project-the-intelligence-kernel" class="level2">
+<h2 class="anchored" data-anchor-id="foundational-project-the-intelligence-kernel">Foundational Project: The Intelligence Kernel</h2>
+<p><strong>Status: Early-stage MVP development</strong></p>
+<p>The first foundational project is a minimal agentic cyber-physical systems kernel: a simulated world running in SimPy, an LLM-powered operator agent interacting with that world through a single, well-defined tool interface (MCP), and an observability layer that traces interactions, decisions, actions, and environmental state changes.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="images/design/agentic_cps_kernel_mvp.svg" class="img-fluid figure-img"></p>
-<figcaption>SYNAPSE MVP architecture</figcaption>
+<figcaption>Intelligence Kernel MVP Architecture</figcaption>
 </figure>
 </div>
+<p><strong>Core rule: MCP is the only door to the world.</strong> Agents never import or call the simulator directly; every observation and action passes through the MCP server.</p>
+<hr>
+<p><strong>Think Big. Start Small. Build Incrementally.</strong></p>
 
 
 </section>
@@ -234,7 +264,7 @@ ul.task-list li input[type="checkbox"] {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/jonathanwilsonami\.github\.io\/synapse\/");
+        var filterRegex = new RegExp("https:\/\/jonathanwilsonami\.github\.io\/emergence-foundry\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
