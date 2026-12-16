@@ -1,0 +1,44 @@
+[
+  {
+    "objectID": "paper.html",
+    "href": "paper.html",
+    "title": "The Intelligence Kernel — A Minimal Agentic Cyber-Physical Systems Kernel",
+    "section": "",
+    "text": "Warning🚧 Paper Under Construction\n\n\n\nPlanned completion by …\n\n\n\n\nAbstract\nTODO\n\n\n1 Introduction\nTODO\n\n\n2 Related Work\nTODO\n\n\n3 System Architecture\nTODO\n\n\n4 Methods\nTODO\n\n\n5 Evaluation and Results\nTODO\n\n\n6 Discussion\nTODO\n\n\n7 Conclusion and Future Work\nTODO\n\n\nReferences"
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About Emergence Foundry",
+    "section": "",
+    "text": "Emergence Foundry is the experimental research, engineering, and technology development environment of Emergence Laboratory.\nIt is not intended to become a single monolithic application, framework, or product. It is an evolving ecosystem of interoperable components, experimental technologies, research implementations, and development tools, organized around four areas:\n\n\n\n\n\n\n\nArea\nPurpose\n\n\n\n\nCore Architecture\nDevelop foundational, reusable intelligent system capabilities\n\n\nTechnology Sandbox\nLearn, tinker with, and evaluate emerging technologies\n\n\nResearch Experiments\nInvestigate research questions through measurable and reproducible experiments\n\n\nProject Incubation\nDevelop proof-of-concept applications and potential products\n\n\n\nAs individual projects mature, they may graduate from the Foundry into independent repositories under Emergence Laboratory.\nEngineering Emergent Intelligence.\nTODO: team."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Emergence Foundry",
+    "section": "",
+    "text": "The experimental research, engineering, and technology development environment of Emergence Laboratory.\nPhysical AI · Composable Intelligence · Agentic Systems · Adaptive Autonomy"
+  },
+  {
+    "objectID": "index.html#overview",
+    "href": "index.html#overview",
+    "title": "Emergence Foundry",
+    "section": "Overview",
+    "text": "Overview\nEmergence Foundry is the primary research and development environment of Emergence Laboratory, dedicated to transforming theoretical research into functional intelligent systems. It is a living engineering ecosystem where architectures are developed, technologies are explored, hypotheses are tested, and new capabilities are built through hands-on experimentation.\n\nResearch — Translate theoretical concepts into testable hypotheses and functional architectures.\nEngineering — Develop reusable building blocks for composable intelligent systems.\nExperimentation — Learn, tinker, prototype, and evaluate emerging technologies.\nIntegration — Explore how independent intelligent components can work together within a larger ecosystem.\nIncubation — Develop capabilities that can evolve into independent research projects, applications, products, and ventures."
+  },
+  {
+    "objectID": "index.html#research-direction",
+    "href": "index.html#research-direction",
+    "title": "Emergence Foundry",
+    "section": "Research Direction",
+    "text": "Research Direction\n\nArchitecting Safe, Adaptive Intelligence for Complex Cyber-Physical Systems\n\nHow can composable intelligent systems integrate real-time sensor fusion, uncertainty-aware world models, continual learning, and runtime safety assurance to enable reliable adaptation in complex cyber-physical environments?"
+  },
+  {
+    "objectID": "index.html#foundational-project-the-intelligence-kernel",
+    "href": "index.html#foundational-project-the-intelligence-kernel",
+    "title": "Emergence Foundry",
+    "section": "Foundational Project: The Intelligence Kernel",
+    "text": "Foundational Project: The Intelligence Kernel\nStatus: Early-stage MVP development\nThe first foundational project is a minimal agentic cyber-physical systems kernel: a simulated world running in SimPy, an LLM-powered operator agent interacting with that world through a single, well-defined tool interface (MCP), and an observability layer that traces interactions, decisions, actions, and environmental state changes.\n\n\n\nIntelligence Kernel MVP Architecture\n\n\nCore rule: MCP is the only door to the world. Agents never import or call the simulator directly; every observation and action passes through the MCP server.\n\nThink Big. Start Small. Build Incrementally."
+  }
+]
