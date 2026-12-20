@@ -1,0 +1,34 @@
+---
+title: "Literature Review"
+subtitle: "Planned areas and reviewed sources"
+---
+
+::: {.callout-warning}
+The review has not been done yet. Only sources the code directly uses are cited below. A source is added only after it has been read, and its bibliographic details are checked against the publisher.
+:::
+
+## Sources used directly by the code
+
+- Optimal Computing Budget Allocation, the `ocba` allocator [@chen2000ocba; @chen2011ocbabook].
+
+## Areas to review
+
+Each area lists the question it must answer for this research program.
+
+| Area | Question for this program | Relevant RQs |
+|---|---|---|
+| Ranking and selection; OCBA | What is already known about allocation with heterogeneous or random sampling costs and fixed deadlines? Where is the gap? | RQ1, RQ4 |
+| Constrained ranking and selection; feasibility determination | How are stochastic constraints handled when choosing the best feasible system? | RQ4 |
+| Multi-fidelity simulation optimization | How are low- and high-fidelity models combined under a budget? | RQ2 |
+| Simulation evidence reuse; transfer across changing conditions | When can past replications inform decisions in a changed environment? | RQ3 |
+| Value of information; information acquisition | When is observing better than simulating? | RQ5 |
+| Runtime assurance; simplex-style architectures; safety monitors | How do independent monitors accept or reject the outputs of complex controllers? | RQ6, RQ4 |
+| Model validation; digital twin synchronization | How is a predictive model kept faithful to an operational system, and how is its error quantified? | RQ6, Phase 4 |
+| Sequential hypothesis testing; anytime-valid inference | How can a system stop sampling with a stated error rate? | RQ7 |
+| Safe reinforcement learning; safe policy improvement | What guarantees exist for changing a policy from limited evidence? | RQ4, RQ6 |
+| Multi-agent risk and coordination | How does risk propagate when several adaptive agents interact? | RQ8 |
+
+## References
+
+::: {#refs}
+:::

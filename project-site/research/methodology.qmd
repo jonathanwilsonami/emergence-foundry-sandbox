@@ -1,0 +1,63 @@
+---
+title: "Research Methodology"
+subtitle: "How experiments are designed, run, measured and reproduced"
+---
+
+## Principles
+
+1. **Isolate the method.** Start with scripted, LLM-free policies so that the decision method is what's being measured.
+2. **Know the right answer.** Every benchmark has a reference answer (an oracle) computed independently of the methods being compared.
+3. **Compare like with like.** Methods are scored on the same decision states with common random numbers.
+4. **Everything is in the manifest.** An experiment is fully described by one TOML file and the commit it ran against.
+5. **Report uncertainty.** Every estimate is reported with its standard error or sample size; near-ties are flagged rather than over-interpreted.
+6. **Model evidence is not operational proof.** Results obtained on a model are stated as such.
+
+## Reproducibility
+
+- **Seeding.** Every random stream is derived from the manifest seed and named keys with `derive_seed(seed, "sample", macrorep, decision, policy, k)` (SHA-256 based, stable across machines and Python versions). Streams for the operational world, warm-up, oracle, method samples, replication costs and operational advancement are all separate.
+- **Common random numbers.** Replication *k* of policy *p* at a given decision state has the same outcome and cost for every method and budget. Results are cached per state.
+- **Provenance.** Each run stores the manifest, its SHA-256, the git commit, a dirty-tree flag, Python, platform and package versions, and timings.
+- **Determinism test.** The test suite runs a small benchmark twice and checks the records are identical.
+- **Rule.** Only runs from a clean working tree go in the results log.
+
+## Metrics
+
+All metrics are computed per (budget, method) over all decision states.
+
+| Metric | Definition |
+|---|---|
+| PCS | Share of decisions where the chosen policy is the oracle-best (safe) policy |
+| P(good selection) | Share where the chosen policy's oracle mean is within the indifference zone δ of the best |
+| Regret | Oracle mean of the best (safe) policy minus that of the chosen policy, in items collected |
+| Replications | Completed replications per decision |
+| Deadline miss rate | Share of decisions where the budget ran out before every policy had *n0* replications; the fallback policy is used |
+| Wasted compute | Budget spent on a replication cut off at the deadline |
+| Abstention rate | Share where no policy appeared feasible, so the method fell back |
+| Unsafe acceptance | Share where a method selected (not fell back to) a policy whose oracle violation probability exceeds α |
+| False rejection | Share where the oracle-best safe policy was judged infeasible |
+
+Notes: the oracle is itself an estimate, and its standard error is stored per policy in `states.jsonl`. With a constraint, the fallback policy is not checked for safety, and regret can be negative when an unsafe policy with a higher mean is chosen.
+
+## Experiment protocol template
+
+Copy this into a new page under `research/benchmarks/` (or a results entry) for each experiment.
+
+```markdown
+## Experiment: <name>
+
+- **Research question:** RQ…
+- **Hypothesis:** (stated before running; falsifiable)
+- **Environment and candidates:** (manifest path; what varies)
+- **Methods compared and baselines:**
+- **Primary metric:** (one) · **Secondary metrics:**
+- **Budgets / factors / levels:**
+- **Replication plan:** macroreps × decisions; oracle size; why it is enough
+- **Analysis plan:** (comparisons, paired tests, confidence intervals)
+- **Threats to validity:**
+- **Run record:** commit, manifest SHA-256, results path, date
+- **Results and interpretation:**
+```
+
+## Analysis
+
+The harness writes per-decision JSONL so analysis can be done separately, for example in a notebook or a Quarto page that reads `decisions.jsonl`. Because methods are paired on the same states, compare them with paired differences per decision state rather than independent-sample tests.

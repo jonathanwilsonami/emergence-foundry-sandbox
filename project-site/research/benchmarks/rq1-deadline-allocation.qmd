@@ -1,0 +1,58 @@
+---
+title: "Benchmark: Deadline-Constrained Policy Selection (RQ1)"
+subtitle: "Choosing a policy within a computing deadline when simulation run times vary"
+---
+
+::: {.callout-note}
+**Status:** harness and baseline methods implemented. No results have been recorded in the results log yet.
+:::
+
+## Purpose
+
+This is the smallest experiment that has the structure of RQ1. A system must pick one behavior from a finite set, using stochastic simulation whose replications take an unpredictable amount of time, before a fixed deadline. It provides the baselines against which deadline-aware allocation methods will be measured, and the safety metrics RQ4 will need.
+
+## Setup
+
+| Element | Definition | Manifest key |
+|---|---|---|
+| Operational environment | SimPy grid world, 5×5, items appear every 3–8 time units (at most 5 at once) and expire after 25 if not collected | `[environment]` |
+| Decision | Every `horizon` (30) time units, choose one policy to run for the next 30 | `[decision]` |
+| Candidates | 7 scan-limited policies: `scan_random_walk`, `home_center`, `home_sw`, `home_se`, `home_nw`, `home_ne`, `sweep` | `decision.policies` |
+| Objective | Items collected during the decision period (maximize) | — |
+| Predictive model | Isolated copy of the world from a snapshot, with independent randomness (no model error) | — |
+| Computing budget | Virtual compute units per decision: 20, 40, 80, 160, 320 | `compute.budgets` |
+| Replication cost | Lognormal; mean 2.0 (`scan_random_walk`), 1.0 (`home_*`), 0.5 (`sweep`); coefficient of variation 0.6 | `compute.cost_mean`, `cost_cv` |
+| Deadline rule | A replication that would overrun is cut off and lost; if any policy has fewer than *n0* = 5 replications (2 in the smoke manifest), the decision falls back to `home_center` | `compute.n0`, `decision.fallback_policy` |
+| Methods | `no_simulation` (always fall back), `equal` (round-robin), `ocba` (sequential OCBA) | `methods.methods` |
+| Reference answer | 500 oracle replications per policy per state, from a separate random stream | `evaluation.oracle_reps` |
+| Indifference zone | δ = 0.25 items | `evaluation.indifference_zone` |
+| Optional constraint | P(more than 1 item expires in the period) ≤ α = 0.2 (smoke manifest only) | `[constraint]` |
+| Scale | 30 episodes × 10 decisions = 300 decision states | `experiment.macroreps`, `decisions` |
+
+The full-information `greedy_nearest` policy is excluded from the candidates on purpose. In the first trial it beat every scan-limited policy by more than one item in every state, which made the selection problem trivial. With only scan-limited candidates, the best policy changes from state to state, and gaps (about 0.05–0.4 items) are small next to the per-replication standard deviation (about 1.2–2.0).
+
+The cost means are synthetic design parameters, not measurements. The strongest competitor (`scan_random_walk`) is made the most expensive on purpose, so allocation rules that ignore cost may be at a disadvantage. That is the kind of effect RQ1 is meant to study.
+
+## Running
+
+```bash
+uv run python -m emergence_foundry.experiments experiments/manifests/rq1_smoke.toml     # seconds
+uv run python -m emergence_foundry.experiments experiments/manifests/rq1_baseline.toml  # minutes
+```
+
+## Known limitations
+
+- With integer outcomes and a small *n0*, OCBA's variance estimates are often zero, and it can stop sampling a policy that is really the best. *n0* = 2 was too small (see Engineering Notes); *n0* = 5 is used, which means a budget below about 37 units cannot finish the initial stage.
+- Classical OCBA assumes equal replication costs. It is a baseline here, not a cost-aware method.
+- Costs do not depend on the state or on the policy's actual simulated workload.
+- The predictive model is perfect in structure. Results say nothing yet about model error.
+- Evaluation is open-loop on a shared state trajectory (see DR-003 on the Architecture page).
+- The constraint filter is a plug-in estimate with no confidence guarantee.
+
+## Candidate next methods (not implemented)
+
+These still need checking against the literature before anything is built:
+
+- Cost-aware allocation: allocate by expected information per unit of cost rather than per replication.
+- Deadline-aware allocation: change the allocation as the remaining budget shrinks, for example by securing *n0* for every policy early.
+- Sequential stopping: stop early when the leader is clear and save compute (RQ7).

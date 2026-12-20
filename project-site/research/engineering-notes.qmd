@@ -1,0 +1,21 @@
+---
+title: "Engineering Notes"
+subtitle: "Observations and lessons learned while building the platform"
+---
+
+Newest first.
+
+## 2026-12-20 · Building the RQ1 harness
+
+- **n0 = 2 starved OCBA (exploratory, uncommitted code).** A first baseline run with n0 = 2 had OCBA doing *worse* than equal allocation, and the gap widened with budget (at budget 320: P(good) 0.73 for OCBA vs. 0.91 for equal). Outcomes are integers, so two replications are often identical; the variance estimate is then 0, the floor gives that policy almost no OCBA weight, and it is never sampled again even when it is actually the best. A synthetic check (7 normal alternatives, budget 150) confirmed the allocator is correct: OCBA matched equal at n0 = 2 and beat it at n0 = 5 and 10 (PCS about 0.60 vs. 0.53). The baseline manifest now uses n0 = 5. Rerun with n0 = 5 (still exploratory and uncommitted): OCBA had lower regret than equal at budgets 80–320 despite completing fewer replications (at 320: 0.037 vs. 0.052 items), but at budget 20 every decision missed the deadline and at 40 about 30% did. This is itself an RQ1 trade-off: a larger n0 makes allocation robust but uses budget before allocation starts, so tight deadlines are missed more often.
+- **SimPy environments cannot be copied mid-run.** Processes are Python generators and cannot be deep-copied. The fix is to capture state as plain data (`World.snapshot()`) and rebuild a fresh world from it. Hidden process state, here the time of the next item spawn, has to be made an explicit attribute so it survives the round trip.
+- **`env.run(until=t)` does not process events scheduled at exactly `t`.** Code that advances to an event time must run slightly past it.
+- **The first candidate set was too easy.** A full-information greedy policy won every state by a wide margin. A benchmark for selection methods needs close competitors whose ranking depends on the state; the scan-limited `home_*` family provides that.
+- **Rollouts are cheap (about 0.1–0.2 ms each).** Large oracles are affordable at this scale, so real compute is not the bottleneck. Costs are simulated on the virtual clock instead (DR-001).
+- **Moving or renaming the project folder breaks the virtual environment.** Scripts in `.venv/bin` keep the old absolute interpreter path, and `uv run pytest` then silently picks up another Python. Recreate with `rm -rf .venv && uv sync`, or run `uv run python -m pytest`.
+
+## Initial MVP assessment
+
+- The agent demonstration's environment advances with the wall clock, so LLM latency changes outcomes. This is fine for a demo but rules it out for experiments.
+- The MCP server's world is unseeded and has no reset, so demo sessions cannot be replayed.
+- Observability dependencies (OpenTelemetry) are installed but not used.

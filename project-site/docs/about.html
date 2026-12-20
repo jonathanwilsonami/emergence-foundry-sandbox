@@ -94,6 +94,45 @@ ul.task-list li input[type="checkbox"] {
     <a class="nav-link" href="./index.html"> 
 <span class="menu-text">Home</span></a>
   </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-research" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Research</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-research">    
+        <li>
+    <a class="dropdown-item" href="./research/direction.html">
+ <span class="dropdown-text">Research Direction</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./research/architecture.html">
+ <span class="dropdown-text">Architecture</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./research/methodology.html">
+ <span class="dropdown-text">Methodology</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./research/benchmarks/rq1-deadline-allocation.html">
+ <span class="dropdown-text">Benchmark: RQ1</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./research/results.html">
+ <span class="dropdown-text">Results</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./research/literature.html">
+ <span class="dropdown-text">Literature Review</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./research/engineering-notes.html">
+ <span class="dropdown-text">Engineering Notes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./research/roadmap.html">
+ <span class="dropdown-text">Roadmap</span></a>
+  </li>  
+    </ul>
+  </li>
   <li class="nav-item">
     <a class="nav-link active" href="./about.html" aria-current="page"> 
 <span class="menu-text">About</span></a>
@@ -163,6 +202,7 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
+<p>Controlled experimental environments built in the Foundry form the <strong>Emergence MicroWorld</strong>: digital environments first, physical testbeds later.</p>
 <p>As individual projects mature, they may graduate from the Foundry into independent repositories under Emergence Laboratory.</p>
 <p><em>Engineering Emergent Intelligence.</em></p>
 <p><em>TODO: team.</em></p>
@@ -240,7 +280,7 @@ ul.task-list li input[type="checkbox"] {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/jonathanwilsonami\.github\.io\/emergence-foundry\/");
+        var filterRegex = new RegExp("https:\/\/jonathanwilsonami\.github\.io\/emergence-foundry-sandbox\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }

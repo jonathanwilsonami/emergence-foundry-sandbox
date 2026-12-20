@@ -1,0 +1,20 @@
+---
+title: "Experimental Results"
+subtitle: "A log of recorded runs and what they show"
+---
+
+::: {.callout-note}
+No results have been recorded yet.
+:::
+
+## Rules for adding a result
+
+1. Run from a **clean working tree** (`run.json` shows `"git_dirty": false`).
+2. Add an entry below with: date, benchmark, manifest path, manifest SHA-256, git commit, and results path.
+3. Paste or include the `summary.md` table, and state the main comparison with its uncertainty.
+4. Keep interpretation separate from the numbers. Mark anything exploratory as exploratory.
+5. Do not delete superseded entries; mark them as superseded and say why.
+
+## Entries
+
+*None yet.*

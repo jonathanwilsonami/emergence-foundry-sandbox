@@ -23,6 +23,8 @@ It is not intended to become a single monolithic application, framework, or prod
 | Research Experiments | Investigate research questions through measurable and reproducible experiments |
 | Project Incubation | Develop proof-of-concept applications and potential products |
 
+Controlled experimental environments built in the Foundry form the **Emergence MicroWorld**: digital environments first, physical testbeds later.
+
 As individual projects mature, they may graduate from the Foundry into independent repositories under Emergence Laboratory.
 
 *Engineering Emergent Intelligence.*

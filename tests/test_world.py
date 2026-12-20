@@ -33,3 +33,31 @@ def test_scan_only_sees_nearby_items():
     world.items["near"] = (1, 1)
     world.items["far"] = (4, 4)
     assert set(world.scan()["visible_items"]) == {"near"}
+
+
+def test_snapshot_round_trip_preserves_state_and_isolates_copies():
+    world = World(seed=7, spawn_interval=(3, 8), item_ttl=25)
+    world.run_until(40)
+    world.move("north")
+    snap = world.snapshot()
+    copy = World.from_snapshot(snap, seed=1)
+    assert copy.snapshot() == snap
+    copy.run_until(100)  # the copy's future must not leak into the original
+    assert world.snapshot() == snap
+
+
+def test_from_snapshot_keeps_the_pending_spawn_time():
+    world = World(seed=3, spawn_interval=(3, 8))
+    world.run_until(10)
+    copy = World.from_snapshot(world.snapshot(), seed=99)
+    count = copy.spawn_count
+    copy.run_until(world.next_spawn_at + 0.5)  # events at exactly t fire after run(until=t)
+    assert copy.spawn_count == count + 1
+
+
+def test_items_expire_after_ttl():
+    world = World(seed=1, spawn_interval=(3, 3), max_items=1, item_ttl=5)
+    world.run_until(3.5)
+    assert len(world.items) == 1
+    world.run_until(8.5)
+    assert world.expired == 1

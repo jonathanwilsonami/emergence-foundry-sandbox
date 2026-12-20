@@ -1,0 +1,40 @@
+# RQ1 baseline benchmark: equal allocation vs. OCBA vs. no simulation, across deadlines.
+# Takes a few minutes. Cost means are synthetic design parameters (see the benchmark
+# definition in project-site/research/benchmarks/rq1-deadline-allocation.qmd).
+
+[experiment]
+name = "rq1-baseline"
+description = "RQ1 baseline: deadline-constrained policy selection with variable replication costs, no constraint."
+seed = 20261220
+macroreps = 30         # independent operational episodes
+decisions = 10         # decision cycles per episode
+
+[environment]          # World(...) settings for the operational environment
+size = 5
+scan_range = 2
+spawn_interval = [3, 8]
+max_items = 5
+item_ttl = 25          # items vanish if not picked up within 25 time units
+warmup = 20            # time units under the fallback policy before the first decision
+
+[decision]
+horizon = 30           # each decision commits to one policy for this many time units
+policies = [
+    "scan_random_walk", "home_center", "home_sw", "home_se", "home_nw", "home_ne", "sweep",
+]
+fallback_policy = "home_center"
+
+[compute]              # virtual compute clock (cost units, not real seconds)
+budgets = [20, 40, 80, 160, 320]
+n0 = 5                 # replications per policy before allocation starts (n0 = 2 starves OCBA: see engineering notes)
+cost_mean = { scan_random_walk = 2.0, home_center = 1.0, home_sw = 1.0, home_se = 1.0, home_nw = 1.0, home_ne = 1.0, sweep = 0.5 }
+cost_cv = 0.6          # coefficient of variation of a replication's run time (lognormal)
+
+[methods]
+methods = ["no_simulation", "equal", "ocba"]
+
+[evaluation]
+oracle_reps = 500      # replications per policy for the reference ("true") means
+indifference_zone = 0.25   # a choice within this many items of the best counts as good
+
+# No [constraint] section: RQ1 is unconstrained. See rq1_smoke.toml for the optional constraint.

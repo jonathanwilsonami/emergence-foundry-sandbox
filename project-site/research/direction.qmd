@@ -1,0 +1,74 @@
+---
+title: "Research Direction"
+subtitle: "Guiding questions, candidate research problems, assumptions and open issues"
+---
+
+::: {.callout-note}
+Everything on this page is provisional. The research questions still need a literature review, a scientific novelty assessment and advisor feedback. Nothing here claims novelty.
+:::
+
+## Organization
+
+- **Emergence Laboratory**: the overarching independent research organization.
+- **Emergence Foundry**: its experimental research, engineering and technology development platform (this project).
+- **Emergence MicroWorld**: a collection of controlled digital and physical experimental environments built within the Foundry.
+
+## Long-term specialization
+
+**Adaptive Intelligence for Complex Systems**, with an emphasis on **Living Digital Twins**.
+
+**Research program:** Architecting Safe, Adaptive Intelligence for Complex Autonomous Systems.
+
+**Potential doctoral specialization:** computationally efficient adaptive decision-making and runtime assurance, through simulation optimization, uncertainty-aware world modeling, sequential statistical inference and computational resource allocation.
+
+## Guiding question
+
+> How can intelligent systems determine what they need to know, what they need to compute, and when they know enough to safely act under uncertainty and real-time computational constraints?
+
+## Candidate dissertation question
+
+> How can an autonomous system determine, within a fixed real-time computational budget and at a specified level of statistical confidence, whether a proposed change to its own behavior satisfies defined operational safety constraints, given limited rollout evidence from an imperfect world model?
+
+The question has four parts, each of which the platform needs to support separately:
+
+| Element | What the platform needs | Status |
+|---|---|---|
+| Fixed real-time computational budget | Budgets, replication costs, deadlines | Virtual compute clock implemented |
+| Statistical confidence | Sequential inference with stated error rates | Not implemented (plug-in estimates only) |
+| Proposed change to its own behavior | A finite set of candidate policies to start | Scripted policies implemented |
+| Imperfect world model | Predictive models whose error can be controlled and measured | Not implemented (model has zero structural error) |
+
+## Candidate research problems
+
+| ID | Problem | Role | Platform support today |
+|---|---|---|---|
+| RQ1 | Deadline-aware adaptive computing budget allocation | **First-paper entry point** | Benchmark, baselines (equal, OCBA), virtual clock, metrics |
+| RQ2 | Adaptive multi-fidelity simulation optimization | Later | None |
+| RQ3 | Adaptive simulation reuse under changing environments | Later | Common-random-number cache within one decision only |
+| RQ4 | Risk-aware simulation allocation for safe adaptation | **Provisional primary dissertation candidate** | Optional probabilistic constraint and safety metrics; no risk-aware allocator |
+| RQ5 | Adaptive allocation between information acquisition and simulation | Later | None |
+| RQ6 | Model-error-aware runtime assurance | Complementary method | None (needs imperfect models) |
+| RQ7 | Sequential stopping and abstention for autonomous adaptation | Complementary method | Fallback/abstention recorded; no stopping rule |
+| RQ8 | Risk-aware adaptation in multi-agent systems | Later | None |
+
+Only RQ1 is being built now. The others will get platform support when a specific experiment needs it.
+
+## Digital-first strategy
+
+Early experiments use software and simulated environments. They are cheap to repeat and perturb, and ground truth can be computed for them, for example by large Monte Carlo oracles. Physical MicroWorld environments come later (roadmap Phase 6). Building them must not delay experiments that can already be run digitally.
+
+## Working assumptions
+
+1. A small discrete-event environment can expose the core statistical difficulty of RQ1: close competitors, noisy outcomes, and variable, unpredictable computing costs.
+2. Scripted policies are a scientifically better first proposal source than LLM agents, because they separate the method from foundation-model variability.
+3. A virtual compute clock is an acceptable stand-in for real-time constraints in early experiments, as long as results are later checked against real timings.
+4. A Monte Carlo oracle with enough replications gives a good enough reference answer. Its standard error is recorded so near-ties can be recognized.
+
+## Open questions and unresolved methodological issues
+
+- **Novelty of RQ1.** How much of deadline-aware or cost-aware allocation is already covered by existing ranking-and-selection and OCBA work with heterogeneous sampling costs? The literature review has to settle this before claiming any contribution.
+- **Cost model realism.** Replication costs are synthetic lognormal draws with fixed per-policy means. Should cost depend on the state, on the policy's simulated events, or on measured run time?
+- **Open vs. closed loop.** The benchmark scores every method on the same sequence of states (driven by the oracle-best policy). Closed-loop evaluation, where each method's choices shape its own future, is more realistic but harder to compare.
+- **Near-ties.** With small gaps between policies, "correct selection" is partly decided by oracle noise. The indifference-zone metric, P(good selection), is reported alongside it. The right zone width is open.
+- **What counts as "safe".** The expiry constraint is a placeholder. RQ4 needs constraints with real operational meaning, and a clear distinction between hard constraints, enforced deterministically, and probabilistic ones, estimated statistically.
+- **From model to operation.** Confidence computed on a model says nothing on its own about the operational system. How to bound or test that gap is RQ6.

@@ -1,0 +1,128 @@
+---
+title: "Architecture"
+subtitle: "Current implementation, target research architecture, and design decisions"
+---
+
+## Current architecture (implemented)
+
+The repository has two separate paths that share the simulator code:
+
+```{mermaid}
+flowchart LR
+  subgraph Demo["Agent demonstration (open-ended)"]
+    UI[Streamlit UI] --> OP[Operator agent<br/>LangChain + Ollama]
+    UI -->|get_state| MCP
+    OP -->|MCP tools| MCP[MCP server<br/>move · pick · scan · get_state]
+    MCP --> W[(Operational World<br/>SimPy, wall-clock time)]
+  end
+  subgraph Exp["Research harness (deterministic, no LLM)"]
+    M[TOML manifest] --> H[Experiment runner]
+    H --> OW[(Operational World<br/>own seed, simulated time)]
+    OW -->|snapshot| R[Predictive rollouts<br/>isolated World copies]
+    R --> A[Allocation methods<br/>equal · OCBA]
+    A --> H
+    H --> RES[results/: JSONL, summary, provenance]
+  end
+```
+
+| Component | Module | Implemented behavior | Known gaps |
+|---|---|---|---|
+| World | `sim/world.py` | 5×5 SimPy grid, one robot, items appear on a random schedule (and optionally expire), `move`/`pick`/`scan`/`get_state`, `snapshot`/`from_snapshot` | Moves take no simulated time unless driven by `drive`; event log is free text |
+| Policies | `sim/policies.py` | `scan_random_walk`, five `home_*` variants, `sweep`, plus a full-information `greedy_nearest` reference | Policies read the `World` object directly (allowed only in the harness) |
+| Rollouts | `sim/rollout.py` | `drive` (one action per time unit), `rollout` on an isolated copy, `derive_seed` | Model has the same structure as the environment: zero model error |
+| Selection | `selection/` | Equal and OCBA allocators; `select_under_budget` with a virtual compute clock, deadline cut-off, fallback, naive constraint filter | No cost-aware or sequential-stopping method yet |
+| Experiments | `experiments/` | Manifests, RQ1 benchmark, oracle scoring, CRN cache, provenance, summaries | Single benchmark; no plotting or statistical tests yet |
+| MCP server | `mcp_server/` | Four tools over streamable HTTP; time follows the wall clock | World unseeded; no reset; no read-only annotations; no authorization |
+| Operator agent | `agents/operator.py` | Tool-calling loop on a local model | Not an explicit plan-act graph; no constraints outside the LLM |
+| Observability | `observability/` | Empty; optional LangSmith via environment variables | No server-side traces, no shared trace ids |
+| UI | `ui/app.py` | Chat and grid view through MCP | Items not drawn on the grid |
+
+The design diagram on the home page also shows a read-only chat agent and OpenTelemetry spans from every component. Neither is implemented yet.
+
+### Lifecycle of one agent action (demonstration path)
+
+1. The user's message reaches `ask()` in the operator module, from the UI or the terminal.
+2. `ask()` fetches the tool list from the MCP server and builds a fresh agent.
+3. The model emits a tool call, for example `move(direction="north")`.
+4. The MCP adapter opens an HTTP session; the server's `_sync()` advances SimPy to the current wall-clock time, so item events happen while the agent "thinks".
+5. The `World` method changes state and returns a string or a dict.
+6. The result goes back to the model as a tool message; the model calls more tools or answers.
+7. The UI calls `get_state` through MCP to redraw the world.
+
+Nothing links these steps with a shared identifier, and nothing is stored. The environment's evolution depends on LLM latency, so demonstration runs are not reproducible. That is acceptable for a demonstration but not for an experiment.
+
+### Lifecycle of one decision (research path)
+
+1. The runner advances the operational world to the decision time and takes a `snapshot()`.
+2. The oracle evaluates every candidate with many rollouts on isolated copies.
+3. Each method requests replications one at a time; each replication's cost is charged to a virtual compute clock and cut off at the deadline.
+4. The method chooses a policy, or falls back. The choice is scored against the oracle and written to `decisions.jsonl`.
+5. The operational world advances one decision horizon under the oracle-best policy.
+
+## Target research architecture (not implemented)
+
+```{mermaid}
+flowchart LR
+  P[Proposal sources<br/>scripted · optimization · LLM · RL · multi-agent] -->|candidate behaviors| SO
+  OE[(Operational environment)] -->|telemetry, state| SR[State representation<br/>snapshots · uncertainty · timestamps · trace ids]
+  SR -->|synchronize / validate| WM[World models<br/>DES · probabilistic · surrogate · generative · multi-fidelity]
+  WM -->|rollout evidence| SO[Simulation optimization<br/>budgeted allocation · stopping · reuse · VOI]
+  SO -->|recommended change + evidence| RA[Runtime assurance<br/>hard constraints · risk estimate · accept / reject / abstain]
+  RA -->|authorized action, via MCP| OE
+  RA -->|fallback| OE
+```
+
+| Capability | Purpose | Seed in the current code |
+|---|---|---|
+| Operational environment | Executes actions, produces outcomes | `World` |
+| State representation | Structured state independent of agent memory | `World.snapshot()` (no uncertainty, timestamps or trace ids yet) |
+| World models | Predict consequences of hypothetical decisions without touching operational state | `World.from_snapshot()` + `rollout()` |
+| Proposal generation | Candidate behaviors from interchangeable sources | `POLICIES` registry |
+| Simulation optimization | Allocate scarce computation across alternatives | `selection/` |
+| Runtime assurance | Independently accept, reject or abstain before execution | Fallback/abstention in `select_under_budget` (no guarantees) |
+| Experimental infrastructure | Reproducible, traceable experiments | `experiments/` |
+
+A system only counts as a **living digital twin** once its predictive model is continuously synchronized with, and validated against, the operational system. The current snapshot copy does neither, so it is a predictive model, not a twin.
+
+## Architectural principles
+
+- MCP is the authorized observation and execution boundary for agents.
+- Agents never mutate operational environment state directly.
+- Experimental infrastructure may access isolated simulators only through explicit research interfaces.
+- Operational state stays independent of agent memory.
+- Predictive simulations stay isolated from operational execution (tested).
+- Intelligence, world modeling, optimization, execution and safety enforcement stay independently testable.
+- Deterministic constraints never depend only on LLM reasoning.
+- Components are replaceable through small, meaningful interfaces.
+- Experiments are reproducible and traceable.
+- Methods stay independent of particular AI frameworks where practical.
+- Every bit of architectural complexity must be justified by a research requirement.
+- Existing functionality is preserved.
+
+## Design decisions
+
+Short decision records. New ones are appended; superseded ones are marked, not deleted.
+
+### DR-001 · Virtual compute clock for budgets (accepted, 2026-12-20)
+
+**Context.** RQ1 needs wall-clock deadlines and replications with variable, unpredictable run times. Timing real runs would make results depend on the machine and its load.
+**Decision.** Charge each replication a cost drawn from a seeded lognormal distribution (per-policy mean, shared coefficient of variation) to a virtual clock. A replication that would overrun the deadline is cut off and its result is lost.
+**Consequences.** Runs are exactly reproducible and fast. The cost model is synthetic and needs checking against real timings later (a real-time mode). Costs do not yet depend on state.
+
+### DR-002 · Predictive model = isolated copy of the simulator (accepted, 2026-12-20)
+
+**Context.** Simulation optimization needs "what if" rollouts that cannot change operational state. SimPy environments cannot be deep-copied while processes are running.
+**Decision.** `World.snapshot()` captures state as plain data, including the pending spawn time. `World.from_snapshot(snap, seed)` builds a fresh world with its own randomness.
+**Consequences.** Model error is zero by construction, which isolates the allocation problem for RQ1. Imperfect models (RQ6) will need deliberate, measurable mismatch.
+
+### DR-003 · Paired evaluation on a common state trajectory (accepted, 2026-12-20)
+
+**Context.** If each method's choices drove its own world, methods would be scored on different states.
+**Decision.** The operational world advances under the oracle-best policy, and every method is scored at the same decision states with common random numbers.
+**Consequences.** Comparisons are tighter. Closed-loop performance is not measured; that remains open.
+
+### DR-004 · Harness bypasses MCP, agents never do (accepted, 2026-12-20)
+
+**Context.** Experiments need direct, fast, deterministic access to isolated simulators; agents must stay behind the MCP boundary.
+**Decision.** The harness uses `snapshot`/`from_snapshot`/`rollout` directly and never runs an agent. No MCP tool exposes snapshots.
+**Consequences.** The MCP rule stays intact for agents. When agents later propose behaviors for evaluation, the hand-off to the harness needs its own explicit interface.

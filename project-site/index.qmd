@@ -3,35 +3,41 @@ title: "Emergence Foundry"
 subtitle: "Where intelligence takes form."
 ---
 
-**The experimental research, engineering, and technology development environment of Emergence Laboratory.**
+**The experimental research, engineering, and technology development platform of Emergence Laboratory.**
 
-*Physical AI · Composable Intelligence · Agentic Systems · Adaptive Autonomy*
+*Adaptive Intelligence · Living Digital Twins · Simulation Optimization · Safe Autonomy*
 
 ## Overview
 
-Emergence Foundry is the primary research and development environment of Emergence Laboratory, dedicated to transforming theoretical research into functional intelligent systems. It is a living engineering ecosystem where architectures are developed, technologies are explored, hypotheses are tested, and new capabilities are built through hands-on experimentation.
+Emergence Foundry is the research and development platform of Emergence Laboratory. It is where research questions become measurable, reproducible experiments, and where the controlled environments, predictive models and decision methods those experiments need are built.
 
-- **Research** — Translate theoretical concepts into testable hypotheses and functional architectures.
-- **Engineering** — Develop reusable building blocks for composable intelligent systems.
-- **Experimentation** — Learn, tinker, prototype, and evaluate emerging technologies.
-- **Integration** — Explore how independent intelligent components can work together within a larger ecosystem.
-- **Incubation** — Develop capabilities that can evolve into independent research projects, applications, products, and ventures.
+- **Research**: turn questions about adaptive intelligence into testable hypotheses.
+- **Engineering**: build small, replaceable components with clear interfaces.
+- **Experimentation**: run reproducible experiments with known reference answers.
+- **Integration**: study how environments, world models, decision methods and safety mechanisms work together.
+- **Incubation**: grow capabilities that may become independent projects.
 
 ## Research Direction
 
-### Architecting Safe, Adaptive Intelligence for Complex Cyber-Physical Systems
+### Architecting Safe, Adaptive Intelligence for Complex Autonomous Systems
 
-> How can composable intelligent systems integrate real-time sensor fusion, uncertainty-aware world models, continual learning, and runtime safety assurance to enable reliable adaptation in complex cyber-physical environments?
+> How can intelligent systems determine what they need to know, what they need to compute, and when they know enough to safely act under uncertainty and real-time computational constraints?
 
-## Foundational Project: The Intelligence Kernel
+The first experiments are digital: simulated and software environments in the **Emergence MicroWorld**. Physical systems come later. See [Research Direction](research/direction.qmd) for the candidate research questions and [Roadmap](research/roadmap.qmd) for the phases.
 
-**Status: Early-stage MVP development**
+## Current Status
 
-The first foundational project is a minimal agentic cyber-physical systems kernel: a simulated world running in SimPy, an LLM-powered operator agent interacting with that world through a single, well-defined tool interface (MCP), and an observability layer that traces interactions, decisions, actions, and environmental state changes.
+**Phase 1: reproducible experimental foundation (in progress).**
 
-![Intelligence Kernel MVP Architecture](images/design/agentic_cps_kernel_mvp.svg)
+- A SimPy grid world serves as the first operational environment, with snapshots for isolated predictive rollouts.
+- An LLM-free experiment harness for the first benchmark, [deadline-constrained policy selection (RQ1)](research/benchmarks/rq1-deadline-allocation.qmd), with equal-allocation and OCBA baselines on a virtual compute clock.
+- An agent demonstration: an LLM operator agent acting on the world through an MCP server, with a Streamlit interface.
 
-**Core rule: MCP is the only door to the world.** Agents never import or call the simulator directly; every observation and action passes through the MCP server.
+The original MVP design is shown below. The read-only chat agent and OpenTelemetry tracing it includes are **not yet implemented**; see [Architecture](research/architecture.qmd) for the accurate current state and the target architecture.
+
+![Intelligence Kernel MVP design](images/design/agentic_cps_kernel_mvp.svg)
+
+**Core rule: MCP is the only door to the world for agents.** Agents never import or call the simulator directly; every observation and action passes through the MCP server. The experiment harness uses isolated simulator copies through explicit research interfaces and never runs agents.
 
 ---
 

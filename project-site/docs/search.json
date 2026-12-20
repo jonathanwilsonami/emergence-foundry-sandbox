@@ -1,5 +1,131 @@
 [
   {
+    "objectID": "research/roadmap.html",
+    "href": "research/roadmap.html",
+    "title": "Research Roadmap",
+    "section": "",
+    "text": "The roadmap is a plan, not a commitment to build everything. Each phase starts only when an experiment needs it, and its order will change as results come in."
+  },
+  {
+    "objectID": "research/roadmap.html#immediate-next-steps-phase-1-2",
+    "href": "research/roadmap.html#immediate-next-steps-phase-1-2",
+    "title": "Research Roadmap",
+    "section": "Immediate next steps (Phase 1 → 2)",
+    "text": "Immediate next steps (Phase 1 → 2)\n\nRun rq1_baseline.toml from a clean commit and record it in the results log.\nAdd a short analysis page that reads decisions.jsonl and plots P(good selection) and regret against budget, with paired comparisons.\nReview the literature on allocation with heterogeneous sampling costs before designing a new method.\nImplement one candidate method (cost-aware or deadline-aware) and compare."
+  },
+  {
+    "objectID": "research/roadmap.html#small-infrastructure-items-when-needed",
+    "href": "research/roadmap.html#small-infrastructure-items-when-needed",
+    "title": "Research Roadmap",
+    "section": "Small infrastructure items, when needed",
+    "text": "Small infrastructure items, when needed\n\nOptional WORLD_SEED and a reset tool for the MCP server (Phase 3 reproducibility).\nMark MCP tools as read-only or mutating, the basis for a read-only agent and for authorization.\nRun pytest and ruff in CI.\nA real-time mode for the compute clock, to check DR-001 against measured timings."
+  },
+  {
+    "objectID": "research/methodology.html",
+    "href": "research/methodology.html",
+    "title": "Research Methodology",
+    "section": "",
+    "text": "Isolate the method. Start with scripted, LLM-free policies so that the decision method is what’s being measured.\nKnow the right answer. Every benchmark has a reference answer (an oracle) computed independently of the methods being compared.\nCompare like with like. Methods are scored on the same decision states with common random numbers.\nEverything is in the manifest. An experiment is fully described by one TOML file and the commit it ran against.\nReport uncertainty. Every estimate is reported with its standard error or sample size; near-ties are flagged rather than over-interpreted.\nModel evidence is not operational proof. Results obtained on a model are stated as such."
+  },
+  {
+    "objectID": "research/methodology.html#principles",
+    "href": "research/methodology.html#principles",
+    "title": "Research Methodology",
+    "section": "",
+    "text": "Isolate the method. Start with scripted, LLM-free policies so that the decision method is what’s being measured.\nKnow the right answer. Every benchmark has a reference answer (an oracle) computed independently of the methods being compared.\nCompare like with like. Methods are scored on the same decision states with common random numbers.\nEverything is in the manifest. An experiment is fully described by one TOML file and the commit it ran against.\nReport uncertainty. Every estimate is reported with its standard error or sample size; near-ties are flagged rather than over-interpreted.\nModel evidence is not operational proof. Results obtained on a model are stated as such."
+  },
+  {
+    "objectID": "research/methodology.html#reproducibility",
+    "href": "research/methodology.html#reproducibility",
+    "title": "Research Methodology",
+    "section": "Reproducibility",
+    "text": "Reproducibility\n\nSeeding. Every random stream is derived from the manifest seed and named keys with derive_seed(seed, \"sample\", macrorep, decision, policy, k) (SHA-256 based, stable across machines and Python versions). Streams for the operational world, warm-up, oracle, method samples, replication costs and operational advancement are all separate.\nCommon random numbers. Replication k of policy p at a given decision state has the same outcome and cost for every method and budget. Results are cached per state.\nProvenance. Each run stores the manifest, its SHA-256, the git commit, a dirty-tree flag, Python, platform and package versions, and timings.\nDeterminism test. The test suite runs a small benchmark twice and checks the records are identical.\nRule. Only runs from a clean working tree go in the results log."
+  },
+  {
+    "objectID": "research/methodology.html#metrics",
+    "href": "research/methodology.html#metrics",
+    "title": "Research Methodology",
+    "section": "Metrics",
+    "text": "Metrics\nAll metrics are computed per (budget, method) over all decision states.\n\n\n\n\n\n\n\nMetric\nDefinition\n\n\n\n\nPCS\nShare of decisions where the chosen policy is the oracle-best (safe) policy\n\n\nP(good selection)\nShare where the chosen policy’s oracle mean is within the indifference zone δ of the best\n\n\nRegret\nOracle mean of the best (safe) policy minus that of the chosen policy, in items collected\n\n\nReplications\nCompleted replications per decision\n\n\nDeadline miss rate\nShare of decisions where the budget ran out before every policy had n0 replications; the fallback policy is used\n\n\nWasted compute\nBudget spent on a replication cut off at the deadline\n\n\nAbstention rate\nShare where no policy appeared feasible, so the method fell back\n\n\nUnsafe acceptance\nShare where a method selected (not fell back to) a policy whose oracle violation probability exceeds α\n\n\nFalse rejection\nShare where the oracle-best safe policy was judged infeasible\n\n\n\nNotes: the oracle is itself an estimate, and its standard error is stored per policy in states.jsonl. With a constraint, the fallback policy is not checked for safety, and regret can be negative when an unsafe policy with a higher mean is chosen."
+  },
+  {
+    "objectID": "research/methodology.html#experiment-protocol-template",
+    "href": "research/methodology.html#experiment-protocol-template",
+    "title": "Research Methodology",
+    "section": "Experiment protocol template",
+    "text": "Experiment protocol template\nCopy this into a new page under research/benchmarks/ (or a results entry) for each experiment.\n## Experiment: &lt;name&gt;\n\n- **Research question:** RQ…\n- **Hypothesis:** (stated before running; falsifiable)\n- **Environment and candidates:** (manifest path; what varies)\n- **Methods compared and baselines:**\n- **Primary metric:** (one) · **Secondary metrics:**\n- **Budgets / factors / levels:**\n- **Replication plan:** macroreps × decisions; oracle size; why it is enough\n- **Analysis plan:** (comparisons, paired tests, confidence intervals)\n- **Threats to validity:**\n- **Run record:** commit, manifest SHA-256, results path, date\n- **Results and interpretation:**"
+  },
+  {
+    "objectID": "research/methodology.html#analysis",
+    "href": "research/methodology.html#analysis",
+    "title": "Research Methodology",
+    "section": "Analysis",
+    "text": "Analysis\nThe harness writes per-decision JSONL so analysis can be done separately, for example in a notebook or a Quarto page that reads decisions.jsonl. Because methods are paired on the same states, compare them with paired differences per decision state rather than independent-sample tests."
+  },
+  {
+    "objectID": "research/engineering-notes.html",
+    "href": "research/engineering-notes.html",
+    "title": "Engineering Notes",
+    "section": "",
+    "text": "Newest first."
+  },
+  {
+    "objectID": "research/engineering-notes.html#building-the-rq1-harness",
+    "href": "research/engineering-notes.html#building-the-rq1-harness",
+    "title": "Engineering Notes",
+    "section": "2026-12-20 · Building the RQ1 harness",
+    "text": "2026-12-20 · Building the RQ1 harness\n\nn0 = 2 starved OCBA (exploratory, uncommitted code). A first baseline run with n0 = 2 had OCBA doing worse than equal allocation, and the gap widened with budget (at budget 320: P(good) 0.73 for OCBA vs. 0.91 for equal). Outcomes are integers, so two replications are often identical; the variance estimate is then 0, the floor gives that policy almost no OCBA weight, and it is never sampled again even when it is actually the best. A synthetic check (7 normal alternatives, budget 150) confirmed the allocator is correct: OCBA matched equal at n0 = 2 and beat it at n0 = 5 and 10 (PCS about 0.60 vs. 0.53). The baseline manifest now uses n0 = 5. Rerun with n0 = 5 (still exploratory and uncommitted): OCBA had lower regret than equal at budgets 80–320 despite completing fewer replications (at 320: 0.037 vs. 0.052 items), but at budget 20 every decision missed the deadline and at 40 about 30% did. This is itself an RQ1 trade-off: a larger n0 makes allocation robust but uses budget before allocation starts, so tight deadlines are missed more often.\nSimPy environments cannot be copied mid-run. Processes are Python generators and cannot be deep-copied. The fix is to capture state as plain data (World.snapshot()) and rebuild a fresh world from it. Hidden process state, here the time of the next item spawn, has to be made an explicit attribute so it survives the round trip.\nenv.run(until=t) does not process events scheduled at exactly t. Code that advances to an event time must run slightly past it.\nThe first candidate set was too easy. A full-information greedy policy won every state by a wide margin. A benchmark for selection methods needs close competitors whose ranking depends on the state; the scan-limited home_* family provides that.\nRollouts are cheap (about 0.1–0.2 ms each). Large oracles are affordable at this scale, so real compute is not the bottleneck. Costs are simulated on the virtual clock instead (DR-001).\nMoving or renaming the project folder breaks the virtual environment. Scripts in .venv/bin keep the old absolute interpreter path, and uv run pytest then silently picks up another Python. Recreate with rm -rf .venv && uv sync, or run uv run python -m pytest."
+  },
+  {
+    "objectID": "research/engineering-notes.html#initial-mvp-assessment",
+    "href": "research/engineering-notes.html#initial-mvp-assessment",
+    "title": "Engineering Notes",
+    "section": "Initial MVP assessment",
+    "text": "Initial MVP assessment\n\nThe agent demonstration’s environment advances with the wall clock, so LLM latency changes outcomes. This is fine for a demo but rules it out for experiments.\nThe MCP server’s world is unseeded and has no reset, so demo sessions cannot be replayed.\nObservability dependencies (OpenTelemetry) are installed but not used."
+  },
+  {
+    "objectID": "research/benchmarks/rq1-deadline-allocation.html",
+    "href": "research/benchmarks/rq1-deadline-allocation.html",
+    "title": "Benchmark: Deadline-Constrained Policy Selection (RQ1)",
+    "section": "",
+    "text": "Note\n\n\n\nStatus: harness and baseline methods implemented. No results have been recorded in the results log yet."
+  },
+  {
+    "objectID": "research/benchmarks/rq1-deadline-allocation.html#purpose",
+    "href": "research/benchmarks/rq1-deadline-allocation.html#purpose",
+    "title": "Benchmark: Deadline-Constrained Policy Selection (RQ1)",
+    "section": "Purpose",
+    "text": "Purpose\nThis is the smallest experiment that has the structure of RQ1. A system must pick one behavior from a finite set, using stochastic simulation whose replications take an unpredictable amount of time, before a fixed deadline. It provides the baselines against which deadline-aware allocation methods will be measured, and the safety metrics RQ4 will need."
+  },
+  {
+    "objectID": "research/benchmarks/rq1-deadline-allocation.html#setup",
+    "href": "research/benchmarks/rq1-deadline-allocation.html#setup",
+    "title": "Benchmark: Deadline-Constrained Policy Selection (RQ1)",
+    "section": "Setup",
+    "text": "Setup\n\n\n\n\n\n\n\n\nElement\nDefinition\nManifest key\n\n\n\n\nOperational environment\nSimPy grid world, 5×5, items appear every 3–8 time units (at most 5 at once) and expire after 25 if not collected\n[environment]\n\n\nDecision\nEvery horizon (30) time units, choose one policy to run for the next 30\n[decision]\n\n\nCandidates\n7 scan-limited policies: scan_random_walk, home_center, home_sw, home_se, home_nw, home_ne, sweep\ndecision.policies\n\n\nObjective\nItems collected during the decision period (maximize)\n—\n\n\nPredictive model\nIsolated copy of the world from a snapshot, with independent randomness (no model error)\n—\n\n\nComputing budget\nVirtual compute units per decision: 20, 40, 80, 160, 320\ncompute.budgets\n\n\nReplication cost\nLognormal; mean 2.0 (scan_random_walk), 1.0 (home_*), 0.5 (sweep); coefficient of variation 0.6\ncompute.cost_mean, cost_cv\n\n\nDeadline rule\nA replication that would overrun is cut off and lost; if any policy has fewer than n0 = 5 replications (2 in the smoke manifest), the decision falls back to home_center\ncompute.n0, decision.fallback_policy\n\n\nMethods\nno_simulation (always fall back), equal (round-robin), ocba (sequential OCBA)\nmethods.methods\n\n\nReference answer\n500 oracle replications per policy per state, from a separate random stream\nevaluation.oracle_reps\n\n\nIndifference zone\nδ = 0.25 items\nevaluation.indifference_zone\n\n\nOptional constraint\nP(more than 1 item expires in the period) ≤ α = 0.2 (smoke manifest only)\n[constraint]\n\n\nScale\n30 episodes × 10 decisions = 300 decision states\nexperiment.macroreps, decisions\n\n\n\nThe full-information greedy_nearest policy is excluded from the candidates on purpose. In the first trial it beat every scan-limited policy by more than one item in every state, which made the selection problem trivial. With only scan-limited candidates, the best policy changes from state to state, and gaps (about 0.05–0.4 items) are small next to the per-replication standard deviation (about 1.2–2.0).\nThe cost means are synthetic design parameters, not measurements. The strongest competitor (scan_random_walk) is made the most expensive on purpose, so allocation rules that ignore cost may be at a disadvantage. That is the kind of effect RQ1 is meant to study."
+  },
+  {
+    "objectID": "research/benchmarks/rq1-deadline-allocation.html#running",
+    "href": "research/benchmarks/rq1-deadline-allocation.html#running",
+    "title": "Benchmark: Deadline-Constrained Policy Selection (RQ1)",
+    "section": "Running",
+    "text": "Running\nuv run python -m emergence_foundry.experiments experiments/manifests/rq1_smoke.toml     # seconds\nuv run python -m emergence_foundry.experiments experiments/manifests/rq1_baseline.toml  # minutes"
+  },
+  {
+    "objectID": "research/benchmarks/rq1-deadline-allocation.html#known-limitations",
+    "href": "research/benchmarks/rq1-deadline-allocation.html#known-limitations",
+    "title": "Benchmark: Deadline-Constrained Policy Selection (RQ1)",
+    "section": "Known limitations",
+    "text": "Known limitations\n\nWith integer outcomes and a small n0, OCBA’s variance estimates are often zero, and it can stop sampling a policy that is really the best. n0 = 2 was too small (see Engineering Notes); n0 = 5 is used, which means a budget below about 37 units cannot finish the initial stage.\nClassical OCBA assumes equal replication costs. It is a baseline here, not a cost-aware method.\nCosts do not depend on the state or on the policy’s actual simulated workload.\nThe predictive model is perfect in structure. Results say nothing yet about model error.\nEvaluation is open-loop on a shared state trajectory (see DR-003 on the Architecture page).\nThe constraint filter is a plug-in estimate with no confidence guarantee."
+  },
+  {
+    "objectID": "research/benchmarks/rq1-deadline-allocation.html#candidate-next-methods-not-implemented",
+    "href": "research/benchmarks/rq1-deadline-allocation.html#candidate-next-methods-not-implemented",
+    "title": "Benchmark: Deadline-Constrained Policy Selection (RQ1)",
+    "section": "Candidate next methods (not implemented)",
+    "text": "Candidate next methods (not implemented)\nThese still need checking against the literature before anything is built:\n\nCost-aware allocation: allocate by expected information per unit of cost rather than per replication.\nDeadline-aware allocation: change the allocation as the remaining budget shrinks, for example by securing n0 for every policy early.\nSequential stopping: stop early when the leader is clear and save compute (RQ7)."
+  },
+  {
     "objectID": "paper.html",
     "href": "paper.html",
     "title": "The Intelligence Kernel — A Minimal Agentic Cyber-Physical Systems Kernel",
@@ -11,34 +137,181 @@
     "href": "about.html",
     "title": "About Emergence Foundry",
     "section": "",
-    "text": "Emergence Foundry is the experimental research, engineering, and technology development environment of Emergence Laboratory.\nIt is not intended to become a single monolithic application, framework, or product. It is an evolving ecosystem of interoperable components, experimental technologies, research implementations, and development tools, organized around four areas:\n\n\n\n\n\n\n\nArea\nPurpose\n\n\n\n\nCore Architecture\nDevelop foundational, reusable intelligent system capabilities\n\n\nTechnology Sandbox\nLearn, tinker with, and evaluate emerging technologies\n\n\nResearch Experiments\nInvestigate research questions through measurable and reproducible experiments\n\n\nProject Incubation\nDevelop proof-of-concept applications and potential products\n\n\n\nAs individual projects mature, they may graduate from the Foundry into independent repositories under Emergence Laboratory.\nEngineering Emergent Intelligence.\nTODO: team."
+    "text": "Emergence Foundry is the experimental research, engineering, and technology development environment of Emergence Laboratory.\nIt is not intended to become a single monolithic application, framework, or product. It is an evolving ecosystem of interoperable components, experimental technologies, research implementations, and development tools, organized around four areas:\n\n\n\n\n\n\n\nArea\nPurpose\n\n\n\n\nCore Architecture\nDevelop foundational, reusable intelligent system capabilities\n\n\nTechnology Sandbox\nLearn, tinker with, and evaluate emerging technologies\n\n\nResearch Experiments\nInvestigate research questions through measurable and reproducible experiments\n\n\nProject Incubation\nDevelop proof-of-concept applications and potential products\n\n\n\nControlled experimental environments built in the Foundry form the Emergence MicroWorld: digital environments first, physical testbeds later.\nAs individual projects mature, they may graduate from the Foundry into independent repositories under Emergence Laboratory.\nEngineering Emergent Intelligence.\nTODO: team."
   },
   {
     "objectID": "index.html",
     "href": "index.html",
     "title": "Emergence Foundry",
     "section": "",
-    "text": "The experimental research, engineering, and technology development environment of Emergence Laboratory.\nPhysical AI · Composable Intelligence · Agentic Systems · Adaptive Autonomy"
+    "text": "The experimental research, engineering, and technology development platform of Emergence Laboratory.\nAdaptive Intelligence · Living Digital Twins · Simulation Optimization · Safe Autonomy"
   },
   {
     "objectID": "index.html#overview",
     "href": "index.html#overview",
     "title": "Emergence Foundry",
     "section": "Overview",
-    "text": "Overview\nEmergence Foundry is the primary research and development environment of Emergence Laboratory, dedicated to transforming theoretical research into functional intelligent systems. It is a living engineering ecosystem where architectures are developed, technologies are explored, hypotheses are tested, and new capabilities are built through hands-on experimentation.\n\nResearch — Translate theoretical concepts into testable hypotheses and functional architectures.\nEngineering — Develop reusable building blocks for composable intelligent systems.\nExperimentation — Learn, tinker, prototype, and evaluate emerging technologies.\nIntegration — Explore how independent intelligent components can work together within a larger ecosystem.\nIncubation — Develop capabilities that can evolve into independent research projects, applications, products, and ventures."
+    "text": "Overview\nEmergence Foundry is the research and development platform of Emergence Laboratory. It is where research questions become measurable, reproducible experiments, and where the controlled environments, predictive models and decision methods those experiments need are built.\n\nResearch: turn questions about adaptive intelligence into testable hypotheses.\nEngineering: build small, replaceable components with clear interfaces.\nExperimentation: run reproducible experiments with known reference answers.\nIntegration: study how environments, world models, decision methods and safety mechanisms work together.\nIncubation: grow capabilities that may become independent projects."
   },
   {
     "objectID": "index.html#research-direction",
     "href": "index.html#research-direction",
     "title": "Emergence Foundry",
     "section": "Research Direction",
-    "text": "Research Direction\n\nArchitecting Safe, Adaptive Intelligence for Complex Cyber-Physical Systems\n\nHow can composable intelligent systems integrate real-time sensor fusion, uncertainty-aware world models, continual learning, and runtime safety assurance to enable reliable adaptation in complex cyber-physical environments?"
+    "text": "Research Direction\n\nArchitecting Safe, Adaptive Intelligence for Complex Autonomous Systems\n\nHow can intelligent systems determine what they need to know, what they need to compute, and when they know enough to safely act under uncertainty and real-time computational constraints?\n\nThe first experiments are digital: simulated and software environments in the Emergence MicroWorld. Physical systems come later. See Research Direction for the candidate research questions and Roadmap for the phases."
   },
   {
-    "objectID": "index.html#foundational-project-the-intelligence-kernel",
-    "href": "index.html#foundational-project-the-intelligence-kernel",
+    "objectID": "index.html#current-status",
+    "href": "index.html#current-status",
     "title": "Emergence Foundry",
-    "section": "Foundational Project: The Intelligence Kernel",
-    "text": "Foundational Project: The Intelligence Kernel\nStatus: Early-stage MVP development\nThe first foundational project is a minimal agentic cyber-physical systems kernel: a simulated world running in SimPy, an LLM-powered operator agent interacting with that world through a single, well-defined tool interface (MCP), and an observability layer that traces interactions, decisions, actions, and environmental state changes.\n\n\n\nIntelligence Kernel MVP Architecture\n\n\nCore rule: MCP is the only door to the world. Agents never import or call the simulator directly; every observation and action passes through the MCP server.\n\nThink Big. Start Small. Build Incrementally."
+    "section": "Current Status",
+    "text": "Current Status\nPhase 1: reproducible experimental foundation (in progress).\n\nA SimPy grid world serves as the first operational environment, with snapshots for isolated predictive rollouts.\nAn LLM-free experiment harness for the first benchmark, deadline-constrained policy selection (RQ1), with equal-allocation and OCBA baselines on a virtual compute clock.\nAn agent demonstration: an LLM operator agent acting on the world through an MCP server, with a Streamlit interface.\n\nThe original MVP design is shown below. The read-only chat agent and OpenTelemetry tracing it includes are not yet implemented; see Architecture for the accurate current state and the target architecture.\n\n\n\nIntelligence Kernel MVP design\n\n\nCore rule: MCP is the only door to the world for agents. Agents never import or call the simulator directly; every observation and action passes through the MCP server. The experiment harness uses isolated simulator copies through explicit research interfaces and never runs agents.\n\nThink Big. Start Small. Build Incrementally."
+  },
+  {
+    "objectID": "research/architecture.html",
+    "href": "research/architecture.html",
+    "title": "Architecture",
+    "section": "",
+    "text": "The repository has two separate paths that share the simulator code:\n\n\n\n\n\nflowchart LR\n  subgraph Demo[\"Agent demonstration (open-ended)\"]\n    UI[Streamlit UI] --&gt; OP[Operator agent&lt;br/&gt;LangChain + Ollama]\n    UI --&gt;|get_state| MCP\n    OP --&gt;|MCP tools| MCP[MCP server&lt;br/&gt;move · pick · scan · get_state]\n    MCP --&gt; W[(Operational World&lt;br/&gt;SimPy, wall-clock time)]\n  end\n  subgraph Exp[\"Research harness (deterministic, no LLM)\"]\n    M[TOML manifest] --&gt; H[Experiment runner]\n    H --&gt; OW[(Operational World&lt;br/&gt;own seed, simulated time)]\n    OW --&gt;|snapshot| R[Predictive rollouts&lt;br/&gt;isolated World copies]\n    R --&gt; A[Allocation methods&lt;br/&gt;equal · OCBA]\n    A --&gt; H\n    H --&gt; RES[results/: JSONL, summary, provenance]\n  end\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nComponent\nModule\nImplemented behavior\nKnown gaps\n\n\n\n\nWorld\nsim/world.py\n5×5 SimPy grid, one robot, items appear on a random schedule (and optionally expire), move/pick/scan/get_state, snapshot/from_snapshot\nMoves take no simulated time unless driven by drive; event log is free text\n\n\nPolicies\nsim/policies.py\nscan_random_walk, five home_* variants, sweep, plus a full-information greedy_nearest reference\nPolicies read the World object directly (allowed only in the harness)\n\n\nRollouts\nsim/rollout.py\ndrive (one action per time unit), rollout on an isolated copy, derive_seed\nModel has the same structure as the environment: zero model error\n\n\nSelection\nselection/\nEqual and OCBA allocators; select_under_budget with a virtual compute clock, deadline cut-off, fallback, naive constraint filter\nNo cost-aware or sequential-stopping method yet\n\n\nExperiments\nexperiments/\nManifests, RQ1 benchmark, oracle scoring, CRN cache, provenance, summaries\nSingle benchmark; no plotting or statistical tests yet\n\n\nMCP server\nmcp_server/\nFour tools over streamable HTTP; time follows the wall clock\nWorld unseeded; no reset; no read-only annotations; no authorization\n\n\nOperator agent\nagents/operator.py\nTool-calling loop on a local model\nNot an explicit plan-act graph; no constraints outside the LLM\n\n\nObservability\nobservability/\nEmpty; optional LangSmith via environment variables\nNo server-side traces, no shared trace ids\n\n\nUI\nui/app.py\nChat and grid view through MCP\nItems not drawn on the grid\n\n\n\nThe design diagram on the home page also shows a read-only chat agent and OpenTelemetry spans from every component. Neither is implemented yet.\n\n\n\nThe user’s message reaches ask() in the operator module, from the UI or the terminal.\nask() fetches the tool list from the MCP server and builds a fresh agent.\nThe model emits a tool call, for example move(direction=\"north\").\nThe MCP adapter opens an HTTP session; the server’s _sync() advances SimPy to the current wall-clock time, so item events happen while the agent “thinks”.\nThe World method changes state and returns a string or a dict.\nThe result goes back to the model as a tool message; the model calls more tools or answers.\nThe UI calls get_state through MCP to redraw the world.\n\nNothing links these steps with a shared identifier, and nothing is stored. The environment’s evolution depends on LLM latency, so demonstration runs are not reproducible. That is acceptable for a demonstration but not for an experiment.\n\n\n\n\nThe runner advances the operational world to the decision time and takes a snapshot().\nThe oracle evaluates every candidate with many rollouts on isolated copies.\nEach method requests replications one at a time; each replication’s cost is charged to a virtual compute clock and cut off at the deadline.\nThe method chooses a policy, or falls back. The choice is scored against the oracle and written to decisions.jsonl.\nThe operational world advances one decision horizon under the oracle-best policy."
+  },
+  {
+    "objectID": "research/architecture.html#current-architecture-implemented",
+    "href": "research/architecture.html#current-architecture-implemented",
+    "title": "Architecture",
+    "section": "",
+    "text": "The repository has two separate paths that share the simulator code:\n\n\n\n\n\nflowchart LR\n  subgraph Demo[\"Agent demonstration (open-ended)\"]\n    UI[Streamlit UI] --&gt; OP[Operator agent&lt;br/&gt;LangChain + Ollama]\n    UI --&gt;|get_state| MCP\n    OP --&gt;|MCP tools| MCP[MCP server&lt;br/&gt;move · pick · scan · get_state]\n    MCP --&gt; W[(Operational World&lt;br/&gt;SimPy, wall-clock time)]\n  end\n  subgraph Exp[\"Research harness (deterministic, no LLM)\"]\n    M[TOML manifest] --&gt; H[Experiment runner]\n    H --&gt; OW[(Operational World&lt;br/&gt;own seed, simulated time)]\n    OW --&gt;|snapshot| R[Predictive rollouts&lt;br/&gt;isolated World copies]\n    R --&gt; A[Allocation methods&lt;br/&gt;equal · OCBA]\n    A --&gt; H\n    H --&gt; RES[results/: JSONL, summary, provenance]\n  end\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nComponent\nModule\nImplemented behavior\nKnown gaps\n\n\n\n\nWorld\nsim/world.py\n5×5 SimPy grid, one robot, items appear on a random schedule (and optionally expire), move/pick/scan/get_state, snapshot/from_snapshot\nMoves take no simulated time unless driven by drive; event log is free text\n\n\nPolicies\nsim/policies.py\nscan_random_walk, five home_* variants, sweep, plus a full-information greedy_nearest reference\nPolicies read the World object directly (allowed only in the harness)\n\n\nRollouts\nsim/rollout.py\ndrive (one action per time unit), rollout on an isolated copy, derive_seed\nModel has the same structure as the environment: zero model error\n\n\nSelection\nselection/\nEqual and OCBA allocators; select_under_budget with a virtual compute clock, deadline cut-off, fallback, naive constraint filter\nNo cost-aware or sequential-stopping method yet\n\n\nExperiments\nexperiments/\nManifests, RQ1 benchmark, oracle scoring, CRN cache, provenance, summaries\nSingle benchmark; no plotting or statistical tests yet\n\n\nMCP server\nmcp_server/\nFour tools over streamable HTTP; time follows the wall clock\nWorld unseeded; no reset; no read-only annotations; no authorization\n\n\nOperator agent\nagents/operator.py\nTool-calling loop on a local model\nNot an explicit plan-act graph; no constraints outside the LLM\n\n\nObservability\nobservability/\nEmpty; optional LangSmith via environment variables\nNo server-side traces, no shared trace ids\n\n\nUI\nui/app.py\nChat and grid view through MCP\nItems not drawn on the grid\n\n\n\nThe design diagram on the home page also shows a read-only chat agent and OpenTelemetry spans from every component. Neither is implemented yet.\n\n\n\nThe user’s message reaches ask() in the operator module, from the UI or the terminal.\nask() fetches the tool list from the MCP server and builds a fresh agent.\nThe model emits a tool call, for example move(direction=\"north\").\nThe MCP adapter opens an HTTP session; the server’s _sync() advances SimPy to the current wall-clock time, so item events happen while the agent “thinks”.\nThe World method changes state and returns a string or a dict.\nThe result goes back to the model as a tool message; the model calls more tools or answers.\nThe UI calls get_state through MCP to redraw the world.\n\nNothing links these steps with a shared identifier, and nothing is stored. The environment’s evolution depends on LLM latency, so demonstration runs are not reproducible. That is acceptable for a demonstration but not for an experiment.\n\n\n\n\nThe runner advances the operational world to the decision time and takes a snapshot().\nThe oracle evaluates every candidate with many rollouts on isolated copies.\nEach method requests replications one at a time; each replication’s cost is charged to a virtual compute clock and cut off at the deadline.\nThe method chooses a policy, or falls back. The choice is scored against the oracle and written to decisions.jsonl.\nThe operational world advances one decision horizon under the oracle-best policy."
+  },
+  {
+    "objectID": "research/architecture.html#target-research-architecture-not-implemented",
+    "href": "research/architecture.html#target-research-architecture-not-implemented",
+    "title": "Architecture",
+    "section": "Target research architecture (not implemented)",
+    "text": "Target research architecture (not implemented)\n\n\n\n\n\nflowchart LR\n  P[Proposal sources&lt;br/&gt;scripted · optimization · LLM · RL · multi-agent] --&gt;|candidate behaviors| SO\n  OE[(Operational environment)] --&gt;|telemetry, state| SR[State representation&lt;br/&gt;snapshots · uncertainty · timestamps · trace ids]\n  SR --&gt;|synchronize / validate| WM[World models&lt;br/&gt;DES · probabilistic · surrogate · generative · multi-fidelity]\n  WM --&gt;|rollout evidence| SO[Simulation optimization&lt;br/&gt;budgeted allocation · stopping · reuse · VOI]\n  SO --&gt;|recommended change + evidence| RA[Runtime assurance&lt;br/&gt;hard constraints · risk estimate · accept / reject / abstain]\n  RA --&gt;|authorized action, via MCP| OE\n  RA --&gt;|fallback| OE\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nCapability\nPurpose\nSeed in the current code\n\n\n\n\nOperational environment\nExecutes actions, produces outcomes\nWorld\n\n\nState representation\nStructured state independent of agent memory\nWorld.snapshot() (no uncertainty, timestamps or trace ids yet)\n\n\nWorld models\nPredict consequences of hypothetical decisions without touching operational state\nWorld.from_snapshot() + rollout()\n\n\nProposal generation\nCandidate behaviors from interchangeable sources\nPOLICIES registry\n\n\nSimulation optimization\nAllocate scarce computation across alternatives\nselection/\n\n\nRuntime assurance\nIndependently accept, reject or abstain before execution\nFallback/abstention in select_under_budget (no guarantees)\n\n\nExperimental infrastructure\nReproducible, traceable experiments\nexperiments/\n\n\n\nA system only counts as a living digital twin once its predictive model is continuously synchronized with, and validated against, the operational system. The current snapshot copy does neither, so it is a predictive model, not a twin."
+  },
+  {
+    "objectID": "research/architecture.html#architectural-principles",
+    "href": "research/architecture.html#architectural-principles",
+    "title": "Architecture",
+    "section": "Architectural principles",
+    "text": "Architectural principles\n\nMCP is the authorized observation and execution boundary for agents.\nAgents never mutate operational environment state directly.\nExperimental infrastructure may access isolated simulators only through explicit research interfaces.\nOperational state stays independent of agent memory.\nPredictive simulations stay isolated from operational execution (tested).\nIntelligence, world modeling, optimization, execution and safety enforcement stay independently testable.\nDeterministic constraints never depend only on LLM reasoning.\nComponents are replaceable through small, meaningful interfaces.\nExperiments are reproducible and traceable.\nMethods stay independent of particular AI frameworks where practical.\nEvery bit of architectural complexity must be justified by a research requirement.\nExisting functionality is preserved."
+  },
+  {
+    "objectID": "research/architecture.html#design-decisions",
+    "href": "research/architecture.html#design-decisions",
+    "title": "Architecture",
+    "section": "Design decisions",
+    "text": "Design decisions\nShort decision records. New ones are appended; superseded ones are marked, not deleted.\n\nDR-001 · Virtual compute clock for budgets (accepted, 2026-12-20)\nContext. RQ1 needs wall-clock deadlines and replications with variable, unpredictable run times. Timing real runs would make results depend on the machine and its load. Decision. Charge each replication a cost drawn from a seeded lognormal distribution (per-policy mean, shared coefficient of variation) to a virtual clock. A replication that would overrun the deadline is cut off and its result is lost. Consequences. Runs are exactly reproducible and fast. The cost model is synthetic and needs checking against real timings later (a real-time mode). Costs do not yet depend on state.\n\n\nDR-002 · Predictive model = isolated copy of the simulator (accepted, 2026-12-20)\nContext. Simulation optimization needs “what if” rollouts that cannot change operational state. SimPy environments cannot be deep-copied while processes are running. Decision. World.snapshot() captures state as plain data, including the pending spawn time. World.from_snapshot(snap, seed) builds a fresh world with its own randomness. Consequences. Model error is zero by construction, which isolates the allocation problem for RQ1. Imperfect models (RQ6) will need deliberate, measurable mismatch.\n\n\nDR-003 · Paired evaluation on a common state trajectory (accepted, 2026-12-20)\nContext. If each method’s choices drove its own world, methods would be scored on different states. Decision. The operational world advances under the oracle-best policy, and every method is scored at the same decision states with common random numbers. Consequences. Comparisons are tighter. Closed-loop performance is not measured; that remains open.\n\n\nDR-004 · Harness bypasses MCP, agents never do (accepted, 2026-12-20)\nContext. Experiments need direct, fast, deterministic access to isolated simulators; agents must stay behind the MCP boundary. Decision. The harness uses snapshot/from_snapshot/rollout directly and never runs an agent. No MCP tool exposes snapshots. Consequences. The MCP rule stays intact for agents. When agents later propose behaviors for evaluation, the hand-off to the harness needs its own explicit interface."
+  },
+  {
+    "objectID": "research/direction.html",
+    "href": "research/direction.html",
+    "title": "Research Direction",
+    "section": "",
+    "text": "Note\n\n\n\nEverything on this page is provisional. The research questions still need a literature review, a scientific novelty assessment and advisor feedback. Nothing here claims novelty."
+  },
+  {
+    "objectID": "research/direction.html#organization",
+    "href": "research/direction.html#organization",
+    "title": "Research Direction",
+    "section": "Organization",
+    "text": "Organization\n\nEmergence Laboratory: the overarching independent research organization.\nEmergence Foundry: its experimental research, engineering and technology development platform (this project).\nEmergence MicroWorld: a collection of controlled digital and physical experimental environments built within the Foundry."
+  },
+  {
+    "objectID": "research/direction.html#long-term-specialization",
+    "href": "research/direction.html#long-term-specialization",
+    "title": "Research Direction",
+    "section": "Long-term specialization",
+    "text": "Long-term specialization\nAdaptive Intelligence for Complex Systems, with an emphasis on Living Digital Twins.\nResearch program: Architecting Safe, Adaptive Intelligence for Complex Autonomous Systems.\nPotential doctoral specialization: computationally efficient adaptive decision-making and runtime assurance, through simulation optimization, uncertainty-aware world modeling, sequential statistical inference and computational resource allocation."
+  },
+  {
+    "objectID": "research/direction.html#guiding-question",
+    "href": "research/direction.html#guiding-question",
+    "title": "Research Direction",
+    "section": "Guiding question",
+    "text": "Guiding question\n\nHow can intelligent systems determine what they need to know, what they need to compute, and when they know enough to safely act under uncertainty and real-time computational constraints?"
+  },
+  {
+    "objectID": "research/direction.html#candidate-dissertation-question",
+    "href": "research/direction.html#candidate-dissertation-question",
+    "title": "Research Direction",
+    "section": "Candidate dissertation question",
+    "text": "Candidate dissertation question\n\nHow can an autonomous system determine, within a fixed real-time computational budget and at a specified level of statistical confidence, whether a proposed change to its own behavior satisfies defined operational safety constraints, given limited rollout evidence from an imperfect world model?\n\nThe question has four parts, each of which the platform needs to support separately:\n\n\n\n\n\n\n\n\nElement\nWhat the platform needs\nStatus\n\n\n\n\nFixed real-time computational budget\nBudgets, replication costs, deadlines\nVirtual compute clock implemented\n\n\nStatistical confidence\nSequential inference with stated error rates\nNot implemented (plug-in estimates only)\n\n\nProposed change to its own behavior\nA finite set of candidate policies to start\nScripted policies implemented\n\n\nImperfect world model\nPredictive models whose error can be controlled and measured\nNot implemented (model has zero structural error)"
+  },
+  {
+    "objectID": "research/direction.html#candidate-research-problems",
+    "href": "research/direction.html#candidate-research-problems",
+    "title": "Research Direction",
+    "section": "Candidate research problems",
+    "text": "Candidate research problems\n\n\n\n\n\n\n\n\n\nID\nProblem\nRole\nPlatform support today\n\n\n\n\nRQ1\nDeadline-aware adaptive computing budget allocation\nFirst-paper entry point\nBenchmark, baselines (equal, OCBA), virtual clock, metrics\n\n\nRQ2\nAdaptive multi-fidelity simulation optimization\nLater\nNone\n\n\nRQ3\nAdaptive simulation reuse under changing environments\nLater\nCommon-random-number cache within one decision only\n\n\nRQ4\nRisk-aware simulation allocation for safe adaptation\nProvisional primary dissertation candidate\nOptional probabilistic constraint and safety metrics; no risk-aware allocator\n\n\nRQ5\nAdaptive allocation between information acquisition and simulation\nLater\nNone\n\n\nRQ6\nModel-error-aware runtime assurance\nComplementary method\nNone (needs imperfect models)\n\n\nRQ7\nSequential stopping and abstention for autonomous adaptation\nComplementary method\nFallback/abstention recorded; no stopping rule\n\n\nRQ8\nRisk-aware adaptation in multi-agent systems\nLater\nNone\n\n\n\nOnly RQ1 is being built now. The others will get platform support when a specific experiment needs it."
+  },
+  {
+    "objectID": "research/direction.html#digital-first-strategy",
+    "href": "research/direction.html#digital-first-strategy",
+    "title": "Research Direction",
+    "section": "Digital-first strategy",
+    "text": "Digital-first strategy\nEarly experiments use software and simulated environments. They are cheap to repeat and perturb, and ground truth can be computed for them, for example by large Monte Carlo oracles. Physical MicroWorld environments come later (roadmap Phase 6). Building them must not delay experiments that can already be run digitally."
+  },
+  {
+    "objectID": "research/direction.html#working-assumptions",
+    "href": "research/direction.html#working-assumptions",
+    "title": "Research Direction",
+    "section": "Working assumptions",
+    "text": "Working assumptions\n\nA small discrete-event environment can expose the core statistical difficulty of RQ1: close competitors, noisy outcomes, and variable, unpredictable computing costs.\nScripted policies are a scientifically better first proposal source than LLM agents, because they separate the method from foundation-model variability.\nA virtual compute clock is an acceptable stand-in for real-time constraints in early experiments, as long as results are later checked against real timings.\nA Monte Carlo oracle with enough replications gives a good enough reference answer. Its standard error is recorded so near-ties can be recognized."
+  },
+  {
+    "objectID": "research/direction.html#open-questions-and-unresolved-methodological-issues",
+    "href": "research/direction.html#open-questions-and-unresolved-methodological-issues",
+    "title": "Research Direction",
+    "section": "Open questions and unresolved methodological issues",
+    "text": "Open questions and unresolved methodological issues\n\nNovelty of RQ1. How much of deadline-aware or cost-aware allocation is already covered by existing ranking-and-selection and OCBA work with heterogeneous sampling costs? The literature review has to settle this before claiming any contribution.\nCost model realism. Replication costs are synthetic lognormal draws with fixed per-policy means. Should cost depend on the state, on the policy’s simulated events, or on measured run time?\nOpen vs. closed loop. The benchmark scores every method on the same sequence of states (driven by the oracle-best policy). Closed-loop evaluation, where each method’s choices shape its own future, is more realistic but harder to compare.\nNear-ties. With small gaps between policies, “correct selection” is partly decided by oracle noise. The indifference-zone metric, P(good selection), is reported alongside it. The right zone width is open.\nWhat counts as “safe”. The expiry constraint is a placeholder. RQ4 needs constraints with real operational meaning, and a clear distinction between hard constraints, enforced deterministically, and probabilistic ones, estimated statistically.\nFrom model to operation. Confidence computed on a model says nothing on its own about the operational system. How to bound or test that gap is RQ6."
+  },
+  {
+    "objectID": "research/literature.html",
+    "href": "research/literature.html",
+    "title": "Literature Review",
+    "section": "",
+    "text": "Warning\n\n\n\nThe review has not been done yet. Only sources the code directly uses are cited below. A source is added only after it has been read, and its bibliographic details are checked against the publisher."
+  },
+  {
+    "objectID": "research/literature.html#sources-used-directly-by-the-code",
+    "href": "research/literature.html#sources-used-directly-by-the-code",
+    "title": "Literature Review",
+    "section": "Sources used directly by the code",
+    "text": "Sources used directly by the code\n\nOptimal Computing Budget Allocation, the ocba allocator [1], [2]."
+  },
+  {
+    "objectID": "research/literature.html#areas-to-review",
+    "href": "research/literature.html#areas-to-review",
+    "title": "Literature Review",
+    "section": "Areas to review",
+    "text": "Areas to review\nEach area lists the question it must answer for this research program.\n\n\n\n\n\n\n\n\nArea\nQuestion for this program\nRelevant RQs\n\n\n\n\nRanking and selection; OCBA\nWhat is already known about allocation with heterogeneous or random sampling costs and fixed deadlines? Where is the gap?\nRQ1, RQ4\n\n\nConstrained ranking and selection; feasibility determination\nHow are stochastic constraints handled when choosing the best feasible system?\nRQ4\n\n\nMulti-fidelity simulation optimization\nHow are low- and high-fidelity models combined under a budget?\nRQ2\n\n\nSimulation evidence reuse; transfer across changing conditions\nWhen can past replications inform decisions in a changed environment?\nRQ3\n\n\nValue of information; information acquisition\nWhen is observing better than simulating?\nRQ5\n\n\nRuntime assurance; simplex-style architectures; safety monitors\nHow do independent monitors accept or reject the outputs of complex controllers?\nRQ6, RQ4\n\n\nModel validation; digital twin synchronization\nHow is a predictive model kept faithful to an operational system, and how is its error quantified?\nRQ6, Phase 4\n\n\nSequential hypothesis testing; anytime-valid inference\nHow can a system stop sampling with a stated error rate?\nRQ7\n\n\nSafe reinforcement learning; safe policy improvement\nWhat guarantees exist for changing a policy from limited evidence?\nRQ4, RQ6\n\n\nMulti-agent risk and coordination\nHow does risk propagate when several adaptive agents interact?\nRQ8"
+  },
+  {
+    "objectID": "research/literature.html#references",
+    "href": "research/literature.html#references",
+    "title": "Literature Review",
+    "section": "References",
+    "text": "References\n\n\n[1] C.-H. Chen, J. Lin, E. Yücesan, and S. E. Chick, “Simulation budget allocation for further enhancing the efficiency of ordinal optimization,” Discrete Event Dynamic Systems, vol. 10, no. 3, pp. 251–270, 2000.\n\n\n[2] C.-H. Chen and L. H. Lee, Stochastic simulation optimization: An optimal computing budget allocation. World Scientific, 2011."
+  },
+  {
+    "objectID": "research/results.html",
+    "href": "research/results.html",
+    "title": "Experimental Results",
+    "section": "",
+    "text": "Note\n\n\n\nNo results have been recorded yet."
+  },
+  {
+    "objectID": "research/results.html#rules-for-adding-a-result",
+    "href": "research/results.html#rules-for-adding-a-result",
+    "title": "Experimental Results",
+    "section": "Rules for adding a result",
+    "text": "Rules for adding a result\n\nRun from a clean working tree (run.json shows \"git_dirty\": false).\nAdd an entry below with: date, benchmark, manifest path, manifest SHA-256, git commit, and results path.\nPaste or include the summary.md table, and state the main comparison with its uncertainty.\nKeep interpretation separate from the numbers. Mark anything exploratory as exploratory.\nDo not delete superseded entries; mark them as superseded and say why."
+  },
+  {
+    "objectID": "research/results.html#entries",
+    "href": "research/results.html#entries",
+    "title": "Experimental Results",
+    "section": "Entries",
+    "text": "Entries\nNone yet."
   }
 ]

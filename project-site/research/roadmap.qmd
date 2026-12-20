@@ -1,0 +1,29 @@
+---
+title: "Research Roadmap"
+subtitle: "Phased, incremental, and expected to change"
+---
+
+The roadmap is a plan, not a commitment to build everything. Each phase starts only when an experiment needs it, and its order will change as results come in.
+
+| Phase | Focus | Exit criteria | Status |
+|---|---|---|---|
+| 1 | Reproducible experimental foundation | Deterministic harness, LLM-free policies, oracle scoring, baselines, provenance; a first recorded baseline result | **In progress** (harness done; no recorded result yet) |
+| 2 | Simulation optimization | At least one deadline- or cost-aware allocator compared against equal and OCBA on the RQ1 benchmark, with paired statistical analysis; literature gap for RQ1 assessed | Next |
+| 3 | Operational agentic intelligence | Instrumented agent workflows with structured traces (shared trace ids across agent and MCP server); seeded, resettable environment; deterministic authorization at the MCP boundary; read-only agent | Planned |
+| 4 | Living digital twins and runtime assurance | Predictive model with controllable, measured error; synchronization with the operational environment; risk-aware allocation (RQ4); stopping and abstention with stated error rates (RQ7); model-error-aware acceptance (RQ6) | Planned |
+| 5 | Distributed adaptive intelligence | Heterogeneous world models, multi-agent coordination and shared computing resources (RQ8) | Planned |
+| 6 | Physical MicroWorld | Sensors, robots, physical dynamics and feedback control, with physical safety mechanisms independent of software | Planned |
+
+## Immediate next steps (Phase 1 → 2)
+
+1. Run `rq1_baseline.toml` from a clean commit and record it in the results log.
+2. Add a short analysis page that reads `decisions.jsonl` and plots P(good selection) and regret against budget, with paired comparisons.
+3. Review the literature on allocation with heterogeneous sampling costs before designing a new method.
+4. Implement one candidate method (cost-aware or deadline-aware) and compare.
+
+## Small infrastructure items, when needed
+
+- Optional `WORLD_SEED` and a reset tool for the MCP server (Phase 3 reproducibility).
+- Mark MCP tools as read-only or mutating, the basis for a read-only agent and for authorization.
+- Run `pytest` and `ruff` in CI.
+- A real-time mode for the compute clock, to check DR-001 against measured timings.

@@ -79,3 +79,6 @@ _site/
 
 # uv
 .uv-cache/
+
+# Experiment results (written by python -m emergence_foundry.experiments)
+results/

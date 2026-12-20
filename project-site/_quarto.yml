@@ -4,18 +4,37 @@ project:
   execute-dir: project
   render:
     - "*.qmd"
+    - "research/**/*.qmd"
   resources:
     - images/**
 
 website:
   title: "Emergence Foundry"
-  site-url: https://jonathanwilsonami.github.io/emergence-foundry/
-  repo-url: https://github.com/jonathanwilsonami/emergence-foundry
+  site-url: https://jonathanwilsonami.github.io/emergence-foundry-sandbox/
+  repo-url: https://github.com/jonathanwilsonami/emergence-foundry-sandbox
 
   navbar:
     left:
       - href: index.qmd
         text: "Home"
+      - text: "Research"
+        menu:
+          - href: research/direction.qmd
+            text: "Research Direction"
+          - href: research/architecture.qmd
+            text: "Architecture"
+          - href: research/methodology.qmd
+            text: "Methodology"
+          - href: research/benchmarks/rq1-deadline-allocation.qmd
+            text: "Benchmark: RQ1"
+          - href: research/results.qmd
+            text: "Results"
+          - href: research/literature.qmd
+            text: "Literature Review"
+          - href: research/engineering-notes.qmd
+            text: "Engineering Notes"
+          - href: research/roadmap.qmd
+            text: "Roadmap"
       - href: about.qmd
         text: "About"
       - href: paper.qmd
