@@ -95,6 +95,45 @@ ul.task-list li input[type="checkbox"] {
     <a class="nav-link active" href="./index.html" aria-current="page"> 
 <span class="menu-text">Home</span></a>
   </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-research" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Research</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-research">    
+        <li>
+    <a class="dropdown-item" href="./research/direction.html">
+ <span class="dropdown-text">Research Direction</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./research/architecture.html">
+ <span class="dropdown-text">Architecture</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./research/methodology.html">
+ <span class="dropdown-text">Methodology</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./research/benchmarks/rq1-deadline-allocation.html">
+ <span class="dropdown-text">Benchmark: RQ1</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./research/results.html">
+ <span class="dropdown-text">Results</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./research/literature.html">
+ <span class="dropdown-text">Literature Review</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./research/engineering-notes.html">
+ <span class="dropdown-text">Engineering Notes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./research/roadmap.html">
+ <span class="dropdown-text">Roadmap</span></a>
+  </li>  
+    </ul>
+  </li>
   <li class="nav-item">
     <a class="nav-link" href="./about.html"> 
 <span class="menu-text">About</span></a>
@@ -122,9 +161,9 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
   <li><a href="#research-direction" id="toc-research-direction" class="nav-link" data-scroll-target="#research-direction">Research Direction</a>
   <ul class="collapse">
-  <li><a href="#architecting-safe-adaptive-intelligence-for-complex-cyber-physical-systems" id="toc-architecting-safe-adaptive-intelligence-for-complex-cyber-physical-systems" class="nav-link" data-scroll-target="#architecting-safe-adaptive-intelligence-for-complex-cyber-physical-systems">Architecting Safe, Adaptive Intelligence for Complex Cyber-Physical Systems</a></li>
+  <li><a href="#architecting-safe-adaptive-intelligence-for-complex-autonomous-systems" id="toc-architecting-safe-adaptive-intelligence-for-complex-autonomous-systems" class="nav-link" data-scroll-target="#architecting-safe-adaptive-intelligence-for-complex-autonomous-systems">Architecting Safe, Adaptive Intelligence for Complex Autonomous Systems</a></li>
   </ul></li>
-  <li><a href="#foundational-project-the-intelligence-kernel" id="toc-foundational-project-the-intelligence-kernel" class="nav-link" data-scroll-target="#foundational-project-the-intelligence-kernel">Foundational Project: The Intelligence Kernel</a></li>
+  <li><a href="#current-status" id="toc-current-status" class="nav-link" data-scroll-target="#current-status">Current Status</a></li>
   </ul>
 </nav>
     </div>
@@ -151,39 +190,45 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p><strong>The experimental research, engineering, and technology development environment of Emergence Laboratory.</strong></p>
-<p><em>Physical AI · Composable Intelligence · Agentic Systems · Adaptive Autonomy</em></p>
+<p><strong>The experimental research, engineering, and technology development platform of Emergence Laboratory.</strong></p>
+<p><em>Adaptive Intelligence · Living Digital Twins · Simulation Optimization · Safe Autonomy</em></p>
 <section id="overview" class="level2">
 <h2 class="anchored" data-anchor-id="overview">Overview</h2>
-<p>Emergence Foundry is the primary research and development environment of Emergence Laboratory, dedicated to transforming theoretical research into functional intelligent systems. It is a living engineering ecosystem where architectures are developed, technologies are explored, hypotheses are tested, and new capabilities are built through hands-on experimentation.</p>
+<p>Emergence Foundry is the research and development platform of Emergence Laboratory. It is where research questions become measurable, reproducible experiments, and where the controlled environments, predictive models and decision methods those experiments need are built.</p>
 <ul>
-<li><strong>Research</strong> — Translate theoretical concepts into testable hypotheses and functional architectures.</li>
-<li><strong>Engineering</strong> — Develop reusable building blocks for composable intelligent systems.</li>
-<li><strong>Experimentation</strong> — Learn, tinker, prototype, and evaluate emerging technologies.</li>
-<li><strong>Integration</strong> — Explore how independent intelligent components can work together within a larger ecosystem.</li>
-<li><strong>Incubation</strong> — Develop capabilities that can evolve into independent research projects, applications, products, and ventures.</li>
+<li><strong>Research</strong>: turn questions about adaptive intelligence into testable hypotheses.</li>
+<li><strong>Engineering</strong>: build small, replaceable components with clear interfaces.</li>
+<li><strong>Experimentation</strong>: run reproducible experiments with known reference answers.</li>
+<li><strong>Integration</strong>: study how environments, world models, decision methods and safety mechanisms work together.</li>
+<li><strong>Incubation</strong>: grow capabilities that may become independent projects.</li>
 </ul>
 </section>
 <section id="research-direction" class="level2">
 <h2 class="anchored" data-anchor-id="research-direction">Research Direction</h2>
-<section id="architecting-safe-adaptive-intelligence-for-complex-cyber-physical-systems" class="level3">
-<h3 class="anchored" data-anchor-id="architecting-safe-adaptive-intelligence-for-complex-cyber-physical-systems">Architecting Safe, Adaptive Intelligence for Complex Cyber-Physical Systems</h3>
+<section id="architecting-safe-adaptive-intelligence-for-complex-autonomous-systems" class="level3">
+<h3 class="anchored" data-anchor-id="architecting-safe-adaptive-intelligence-for-complex-autonomous-systems">Architecting Safe, Adaptive Intelligence for Complex Autonomous Systems</h3>
 <blockquote class="blockquote">
-<p>How can composable intelligent systems integrate real-time sensor fusion, uncertainty-aware world models, continual learning, and runtime safety assurance to enable reliable adaptation in complex cyber-physical environments?</p>
+<p>How can intelligent systems determine what they need to know, what they need to compute, and when they know enough to safely act under uncertainty and real-time computational constraints?</p>
 </blockquote>
+<p>The first experiments are digital: simulated and software environments in the <strong>Emergence MicroWorld</strong>. Physical systems come later. See <a href="./research/direction.html">Research Direction</a> for the candidate research questions and <a href="./research/roadmap.html">Roadmap</a> for the phases.</p>
 </section>
 </section>
-<section id="foundational-project-the-intelligence-kernel" class="level2">
-<h2 class="anchored" data-anchor-id="foundational-project-the-intelligence-kernel">Foundational Project: The Intelligence Kernel</h2>
-<p><strong>Status: Early-stage MVP development</strong></p>
-<p>The first foundational project is a minimal agentic cyber-physical systems kernel: a simulated world running in SimPy, an LLM-powered operator agent interacting with that world through a single, well-defined tool interface (MCP), and an observability layer that traces interactions, decisions, actions, and environmental state changes.</p>
+<section id="current-status" class="level2">
+<h2 class="anchored" data-anchor-id="current-status">Current Status</h2>
+<p><strong>Phase 1: reproducible experimental foundation (in progress).</strong></p>
+<ul>
+<li>A SimPy grid world serves as the first operational environment, with snapshots for isolated predictive rollouts.</li>
+<li>An LLM-free experiment harness for the first benchmark, <a href="./research/benchmarks/rq1-deadline-allocation.html">deadline-constrained policy selection (RQ1)</a>, with equal-allocation and OCBA baselines on a virtual compute clock.</li>
+<li>An agent demonstration: an LLM operator agent acting on the world through an MCP server, with a Streamlit interface.</li>
+</ul>
+<p>The original MVP design is shown below. The read-only chat agent and OpenTelemetry tracing it includes are <strong>not yet implemented</strong>; see <a href="./research/architecture.html">Architecture</a> for the accurate current state and the target architecture.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="images/design/agentic_cps_kernel_mvp.svg" class="img-fluid figure-img"></p>
-<figcaption>Intelligence Kernel MVP Architecture</figcaption>
+<figcaption>Intelligence Kernel MVP design</figcaption>
 </figure>
 </div>
-<p><strong>Core rule: MCP is the only door to the world.</strong> Agents never import or call the simulator directly; every observation and action passes through the MCP server.</p>
+<p><strong>Core rule: MCP is the only door to the world for agents.</strong> Agents never import or call the simulator directly; every observation and action passes through the MCP server. The experiment harness uses isolated simulator copies through explicit research interfaces and never runs agents.</p>
 <hr>
 <p><strong>Think Big. Start Small. Build Incrementally.</strong></p>
 
@@ -264,7 +309,7 @@ ul.task-list li input[type="checkbox"] {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/jonathanwilsonami\.github\.io\/emergence-foundry\/");
+        var filterRegex = new RegExp("https:\/\/jonathanwilsonami\.github\.io\/emergence-foundry-sandbox\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }

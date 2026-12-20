@@ -1,1 +1,1 @@
-Sitemap: https://jonathanwilsonami.github.io/emergence-foundry/sitemap.xml
+Sitemap: https://jonathanwilsonami.github.io/emergence-foundry-sandbox/sitemap.xml

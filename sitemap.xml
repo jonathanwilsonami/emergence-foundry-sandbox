@@ -1,15 +1,47 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://jonathanwilsonami.github.io/emergence-foundry/paper.html</loc>
+    <loc>https://jonathanwilsonami.github.io/emergence-foundry-sandbox/research/roadmap.html</loc>
+    <lastmod>2026-12-20T14:28:09.018Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jonathanwilsonami.github.io/emergence-foundry-sandbox/research/methodology.html</loc>
+    <lastmod>2026-12-20T14:28:09.018Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jonathanwilsonami.github.io/emergence-foundry-sandbox/research/engineering-notes.html</loc>
+    <lastmod>2026-12-20T14:30:24.563Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jonathanwilsonami.github.io/emergence-foundry-sandbox/research/benchmarks/rq1-deadline-allocation.html</loc>
+    <lastmod>2026-12-20T14:28:40.735Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jonathanwilsonami.github.io/emergence-foundry-sandbox/paper.html</loc>
     <lastmod>2026-11-28T14:08:59.748Z</lastmod>
   </url>
   <url>
-    <loc>https://jonathanwilsonami.github.io/emergence-foundry/about.html</loc>
-    <lastmod>2026-11-28T14:09:15.088Z</lastmod>
+    <loc>https://jonathanwilsonami.github.io/emergence-foundry-sandbox/about.html</loc>
+    <lastmod>2026-12-20T14:28:09.015Z</lastmod>
   </url>
   <url>
-    <loc>https://jonathanwilsonami.github.io/emergence-foundry/index.html</loc>
-    <lastmod>2026-11-28T14:09:15.032Z</lastmod>
+    <loc>https://jonathanwilsonami.github.io/emergence-foundry-sandbox/index.html</loc>
+    <lastmod>2026-12-20T14:28:09.016Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jonathanwilsonami.github.io/emergence-foundry-sandbox/research/architecture.html</loc>
+    <lastmod>2026-12-20T14:28:09.016Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jonathanwilsonami.github.io/emergence-foundry-sandbox/research/direction.html</loc>
+    <lastmod>2026-12-20T14:28:09.017Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jonathanwilsonami.github.io/emergence-foundry-sandbox/research/literature.html</loc>
+    <lastmod>2026-12-20T14:28:09.017Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jonathanwilsonami.github.io/emergence-foundry-sandbox/research/results.html</loc>
+    <lastmod>2026-12-20T14:28:09.018Z</lastmod>
   </url>
 </urlset>
